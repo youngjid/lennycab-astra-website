@@ -3,6 +3,8 @@ import Icon from "@/components/media/Icon.astro";
 import NavLink from "@/components/global/NavLink.astro";
 import Button from "@/components/Button.astro";
 import logo from "@/assets/logo/lennycab.svg";
+import user from "@/assets/icons/user.svg";
+import chevron from "@/assets/icons/arrow-down.svg";
 import { SITE_NAME } from "@/consts.ts";
 
 interface Props {
@@ -46,10 +48,28 @@ const { render = true, navOverlap = false, transparent = false } = Astro.props;
             <NavLink href="/safaris">Safaris</NavLink>
             <NavLink href="/about">About us</NavLink>
             <NavLink href="/contact">Contact</NavLink>
-            <li class="nav_cta">
-              <Button href="tel:+254705685311">Call to Book</Button>
-            </li>
           </ul>
+          <div class="nav_actions">
+            <div class="nav_user">
+              <button
+                class="nav_user_toggle"
+                type="button"
+                aria-label="Account"
+                aria-expanded="false"
+                aria-controls="nav-user-menu"
+              >
+                <Icon src={user} variant="medium" />
+                <Icon src={chevron} variant="small" />
+              </button>
+              <div class="nav_user_menu" id="nav-user-menu">
+                <Button href="/login" emphasis="secondary">
+                  Login
+                </Button>
+                <Button href="/sign-up">Sign up</Button>
+              </div>
+            </div>
+            <Button href="tel:+254705685311">Call to Book</Button>
+          </div>
         </div>
       </nav>
     </div>
@@ -113,6 +133,42 @@ const { render = true, navOverlap = false, transparent = false } = Astro.props;
       .addEventListener("change", (event) => {
         if (event.matches) setOpen(false);
       });
+  }
+
+  const user = nav?.querySelector<HTMLElement>(".nav_user");
+  const userToggle = user?.querySelector<HTMLButtonElement>(".nav_user_toggle");
+
+  if (user && userToggle) {
+    const setUserOpen = (open: boolean) => {
+      user.classList.toggle("open", open);
+      userToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    userToggle.addEventListener("click", () => {
+      setUserOpen(userToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    user.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setUserOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && user.classList.contains("open")) {
+        setUserOpen(false);
+        userToggle.focus();
+      }
+    });
+
+    user.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && !user.contains(next)) setUserOpen(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!user.classList.contains("open") || !(target instanceof Node)) return;
+      if (!user.contains(target)) setUserOpen(false);
+    });
   }
 </script>
 
@@ -261,8 +317,75 @@ const { render = true, navOverlap = false, transparent = false } = Astro.props;
       }
     }
 
-    .nav_cta {
+    .nav_actions {
       display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0 var(--site-margin) var(--space-4);
+    }
+
+    .nav_user {
+      position: relative;
+      display: flex;
+    }
+
+    .nav_user_toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      height: 3.125rem;
+      padding: 0 var(--space-2);
+      color: var(--text);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-small);
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          background-color: color-mix(in lab, var(--text) 8%, transparent);
+        }
+      }
+    }
+
+    .nav_user_menu {
+      position: absolute;
+      top: calc(100% + var(--space-1));
+      inset-inline: 0 auto;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 12rem;
+      padding: var(--space-3);
+      background-color: var(--background);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-small);
+      box-shadow: 0 var(--space-2) var(--space-6)
+        color-mix(in lab, var(--dark-900) 35%, transparent);
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 -0.25rem;
+      transition:
+        opacity var(--hover-duration) var(--hover-ease),
+        translate var(--hover-duration) var(--hover-ease),
+        visibility var(--hover-duration) var(--hover-ease);
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: 100%;
+        height: var(--space-1);
+      }
+    }
+
+    .nav_user:hover .nav_user_menu,
+    .nav_user:focus-within .nav_user_menu,
+    .nav_user.open .nav_user_menu {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
     }
 
     .nav_link {
@@ -284,24 +407,27 @@ const { render = true, navOverlap = false, transparent = false } = Astro.props;
     }
 
     @media (width >= 48rem) {
+      .nav_inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+      }
+
       .nav_toggle {
         display: none;
       }
 
       .nav_menu {
-        position: static;
-        display: block;
+        display: contents;
         visibility: visible;
-        background-color: transparent;
-        border-bottom: 0;
       }
 
       .nav_menu_inner {
-        overflow: visible;
-        opacity: 1;
+        display: contents;
       }
 
       .nav_links {
+        grid-column: 2;
+        justify-self: center;
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
@@ -311,6 +437,16 @@ const { render = true, navOverlap = false, transparent = false } = Astro.props;
         & > li + li {
           border-top: 0;
         }
+      }
+
+      .nav_actions {
+        grid-column: 3;
+        justify-self: end;
+        padding: 0;
+      }
+
+      .nav_user_menu {
+        inset-inline: auto 0;
       }
 
       .nav_link {
