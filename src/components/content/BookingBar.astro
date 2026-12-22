@@ -69,6 +69,10 @@ import schedule from "@/assets/icons/schedule.svg";
     swap?.addEventListener("click", () => {
       if (!pickup || !dropoff) return;
       [pickup.value, dropoff.value] = [dropoff.value, pickup.value];
+      [pickup.placeholder, dropoff.placeholder] = [
+        dropoff.placeholder,
+        pickup.placeholder,
+      ];
     });
   }
 </script>
