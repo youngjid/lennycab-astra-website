@@ -7,13 +7,14 @@
   --dark-700: #453e42;
   --dark-800: #2f2b2d;
   --dark-900: #1f1d1e;
-  --brand-500: #c6fb50;
-  --brand-text: var(--dark-900);
+  --brand-500: #0066ff;
+  --brand-text: var(--light-100);
 
   /* Typography primitives */
   --primary-family: var(--font-inter, system-ui, sans-serif);
   --primary-regular: 400;
   --primary-medium: 500;
+  --primary-semibold: 600;
   --primary-bold: 700;
 
   /* Letter spacing */
@@ -79,7 +80,7 @@
   --h1-margin-top: var(--space-7);
   --h1-margin-bottom: var(--space-6);
   --h1-font-family: var(--primary-family);
-  --h1-font-weight: var(--primary-medium);
+  --h1-font-weight: var(--primary-semibold);
   --h1-text-wrap: balance;
 
   --h2: clamp(var(--h2-min) / 16 * 1rem, ((var(--h2-min) - ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h2-max) / 16 * 1rem);
@@ -190,6 +191,7 @@
   --site-width: calc(100% - var(--site-margin) * 2);
 
   /* Spacing */
+  --space-0: 0.25rem;
   --space-1: clamp(var(--space-1-min) / 16 * 1rem, ((var(--space-1-min) - ((var(--space-1-max) - var(--space-1-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--space-1-max) - var(--space-1-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--space-1-max) / 16 * 1rem);
   --space-1-min: 6;
   --space-1-max: 8;
@@ -251,9 +253,9 @@
   --button-background: var(--brand-500);
   --button-border: var(--button-background);
   --button-text: var(--brand-text);
-  --button-background-hover: var(--text);
+  --button-background-hover: color-mix(in lab, var(--brand-500), black 15%);
   --button-border-hover: var(--button-background-hover);
-  --button-text-hover: var(--background);
+  --button-text-hover: var(--light-100);
 
   --button-2-background: transparent;
   --button-2-border: var(--border);
@@ -287,9 +289,9 @@
   --button-background: var(--brand-500);
   --button-border: var(--button-background);
   --button-text: var(--brand-text);
-  --button-background-hover: var(--text);
+  --button-background-hover: color-mix(in lab, var(--brand-500), black 15%);
   --button-border-hover: var(--button-background-hover);
-  --button-text-hover: var(--background);
+  --button-text-hover: var(--light-100);
 
   --button-2-background: transparent;
   --button-2-border: var(--border);

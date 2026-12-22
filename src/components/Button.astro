@@ -164,24 +164,47 @@ const named = {
       justify-content: center;
       align-items: center;
       gap: var(--space-1);
+      min-height: 3.125rem;
       padding: var(--space-2) var(--space-4);
       background-color: var(--button-background);
       color: var(--button-text);
       border: var(--border-width) solid var(--button-border);
       border-radius: var(--radius-small);
+      box-shadow:
+        color-mix(in lab, var(--light-100) 25%, transparent) 0 0.5625rem
+          0.489rem 0 inset,
+        color-mix(in lab, var(--light-100) 25%, transparent) 0 -0.1875rem
+          0.215rem 0 inset,
+        color-mix(in lab, var(--dark-900) 5%, transparent) 0 0.25rem 0.215rem 0,
+        color-mix(in lab, var(--light-100) 50%, transparent) 0 0 0.215rem 0
+          inset;
+      font-weight: var(--primary-semibold);
+      letter-spacing: var(--letter-spacing-tight);
       line-height: var(--line-height-medium);
       text-decoration: none;
       text-align: center;
+      white-space: nowrap;
       transition:
         background-color var(--hover-duration) var(--hover-ease),
         color var(--hover-duration) var(--hover-ease),
-        border-color var(--hover-duration) var(--hover-ease);
+        border-color var(--hover-duration) var(--hover-ease),
+        box-shadow var(--hover-duration) var(--hover-ease),
+        transform 0.15s ease,
+        filter 0.15s ease;
       @media (hover: hover) {
-        &:hover:not(:disabled) {
-          background-color: var(--button-background-hover);
-          color: var(--button-text-hover);
-          border-color: var(--button-border-hover);
+        &:not(.link):hover:not(:disabled) {
+          filter: brightness(1.06);
+          transform: translateY(-1px);
         }
+      }
+      &:not(.link):active:not(:disabled) {
+        transform: translateY(1px);
+        filter: brightness(0.95);
+      }
+      &:focus-visible {
+        outline-color: color-mix(in lab, var(--brand-500) 40%, transparent);
+        outline-offset: 0.125rem;
+        outline-width: 0.1875rem;
       }
       &.secondary {
         --button-background: var(--button-2-background);
@@ -190,6 +213,14 @@ const named = {
         --button-background-hover: var(--button-2-background-hover);
         --button-text-hover: var(--button-2-text-hover);
         --button-border-hover: var(--button-2-border-hover);
+        box-shadow: none;
+        @media (hover: hover) {
+          &:hover:not(:disabled) {
+            background-color: var(--button-background-hover);
+            color: var(--button-text-hover);
+            border-color: var(--button-border-hover);
+          }
+        }
       }
       &.link {
         --button-background: transparent;
@@ -203,6 +234,9 @@ const named = {
         border: 0;
         border-bottom: var(--border-width) solid var(--button-border);
         border-radius: 0;
+        min-width: 0;
+        min-height: 0;
+        box-shadow: none;
         background-image: linear-gradient(
           var(--link-border-hover),
           var(--link-border-hover)
@@ -224,6 +258,8 @@ const named = {
       }
       &:is(.play, .close, .arrow) {
         gap: 0;
+        min-width: 0;
+        min-height: 0;
         padding: var(--space-2);
         border-radius: var(--radius-round);
       }
@@ -245,6 +281,12 @@ const named = {
         cursor: not-allowed;
         opacity: 0.5;
       }
+    }
+
+    .button_text {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
     }
   }
 </style>

@@ -1,0 +1,176 @@
+---
+/* Booking form bar: pick-up and drop-off locations, date, time and a
+   submit button on one pill-shaped bar that wraps on small screens. */
+import Icon from "@/components/media/Icon.astro";
+import Button from "@/components/Button.astro";
+import location from "@/assets/icons/location.svg";
+import swap from "@/assets/icons/swap.svg";
+import calendar from "@/assets/icons/calendar.svg";
+import schedule from "@/assets/icons/schedule.svg";
+---
+
+<form class="booking-bar_wrap theme-invert" action="#">
+  <label class="booking-bar_field">
+    <Icon src={location} variant="small" />
+    <span class="booking-bar_text">
+      <span class="booking-bar_label">Pick-up location</span>
+      <input
+        class="booking-bar_value"
+        type="text"
+        name="pickup"
+        placeholder="Airport, city or station"
+      />
+    </span>
+  </label>
+  <button class="booking-bar_swap" type="button" aria-label="Swap locations">
+    <Icon src={swap} variant="small" />
+  </button>
+  <label class="booking-bar_field">
+    <Icon src={location} variant="small" />
+    <span class="booking-bar_text">
+      <span class="booking-bar_label">Drop-off location</span>
+      <input
+        class="booking-bar_value"
+        type="text"
+        name="dropoff"
+        placeholder="Hotel, office, home"
+      />
+    </span>
+  </label>
+  <label class="booking-bar_field">
+    <Icon src={calendar} variant="small" />
+    <span class="booking-bar_text">
+      <span class="booking-bar_label">Pick-up date</span>
+      <input class="booking-bar_value" type="date" name="date" />
+    </span>
+  </label>
+  <label class="booking-bar_field">
+    <Icon src={schedule} variant="small" />
+    <span class="booking-bar_text">
+      <span class="booking-bar_label">Time</span>
+      <input class="booking-bar_value" type="time" name="time" />
+    </span>
+  </label>
+  <Button element="button" type="submit">
+    Book Ride
+  </Button>
+</form>
+
+<script>
+  for (const bar of document.querySelectorAll<HTMLFormElement>(
+    ".booking-bar_wrap",
+  )) {
+    const swap = bar.querySelector<HTMLButtonElement>(".booking-bar_swap");
+    const pickup = bar.querySelector<HTMLInputElement>('input[name="pickup"]');
+    const dropoff = bar.querySelector<HTMLInputElement>(
+      'input[name="dropoff"]',
+    );
+
+    swap?.addEventListener("click", () => {
+      if (!pickup || !dropoff) return;
+      [pickup.value, dropoff.value] = [dropoff.value, pickup.value];
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .booking-bar_wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-0);
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: auto;
+      padding: var(--space-0);
+      background-color: var(--background-3);
+      border-radius: var(--radius-small);
+      @media (width < 64rem) {
+        flex-wrap: wrap;
+        width: 100%;
+      }
+    }
+
+    .booking-bar_field {
+      flex: 0 1 20rem;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: var(--space-7);
+      padding-inline: var(--space-3);
+      background-color: var(--background);
+      color: var(--text-2);
+      border-radius: calc(var(--radius-small) - var(--space-0));
+      cursor: text;
+      &:has(input[type="date"]),
+      &:has(input[type="time"]) {
+        flex: 0 0 auto;
+      }
+      @media (width < 64rem) {
+        flex: 1 1 12rem;
+        &:has(input[type="date"]),
+        &:has(input[type="time"]) {
+          flex: 1 1 auto;
+        }
+      }
+    }
+
+    .booking-bar_field:has(:focus-visible) {
+      outline: var(--focus-width) solid currentcolor;
+      outline-offset: var(--focus-offset-inner);
+    }
+
+    .booking-bar_text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .booking-bar_label {
+      font-size: var(--text-small);
+      line-height: var(--line-height-medium);
+      color: var(--text-2);
+    }
+
+    .booking-bar_value {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      background-color: transparent;
+      border: 0;
+      font: inherit;
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+      line-height: var(--line-height-medium);
+      color: var(--text);
+      &::placeholder {
+        color: var(--text);
+      }
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    .booking-bar_swap {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.25rem;
+      padding: 0;
+      color: var(--text-2);
+      border-radius: var(--radius-round);
+      transition: background-color var(--hover-duration) var(--hover-ease);
+      @media (width < 48rem) {
+        display: none;
+      }
+      @media (hover: hover) {
+        &:hover {
+          background-color: color-mix(in lab, var(--text) 8%, transparent);
+        }
+      }
+    }
+  }
+</style>

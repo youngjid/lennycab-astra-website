@@ -1,0 +1,105 @@
+---
+/* Trusted-by strip: an label flanked by ruled lines over a row of
+   organization logos. */
+import Img from "@/components/media/Img.astro";
+import embassy from "@/assets/logos/embassy-of-sweden.png";
+import metrocom from "@/assets/logos/metrocom.png";
+import sabis from "@/assets/logos/sabis.png";
+---
+
+<div class="trusted-logos_wrap">
+  <p class="trusted-logos_label text-style-small">
+    <span class="trusted-logos_rule" aria-hidden="true"></span>
+    We're trusted by Kenya's Largest Organizations
+    <span class="trusted-logos_rule" aria-hidden="true"></span>
+  </p>
+  <ul class="trusted-logos_list">
+    <li>
+      <Img
+        src={embassy}
+        alt="Embassy of Sweden"
+        width={482}
+        height={132}
+        transparent
+        loading="lazy"
+      />
+    </li>
+    <li>
+      <Img
+        src={metrocom}
+        alt="Metrocom Consultants Ltd."
+        width={440}
+        height={148}
+        transparent
+        loading="lazy"
+      />
+    </li>
+    <li>
+      <Img
+        src={sabis}
+        alt="SABIS"
+        width={508}
+        height={144}
+        transparent
+        loading="lazy"
+      />
+    </li>
+  </ul>
+</div>
+
+<style is:global>
+  @layer components {
+    .trusted-logos_wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-6);
+      width: 100%;
+      text-align: center;
+    }
+
+    .trusted-logos_label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--text-2);
+    }
+
+    .trusted-logos_rule {
+      position: relative;
+      width: 15rem;
+      height: var(--border-width);
+      background-color: currentcolor;
+      @media (width < 48rem) {
+        display: none;
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        top: calc((var(--border-width) * -2 - 0.125rem) / 2);
+        width: 0.625rem;
+        height: calc(var(--border-width) * 3);
+        border-radius: var(--radius-round);
+        background-color: var(--heading-accent);
+      }
+      &:first-of-type::after {
+        inset-inline-end: 0;
+      }
+      &:last-of-type::after {
+        inset-inline-start: 0;
+      }
+    }
+
+    .trusted-logos_list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--site-gutter) var(--space-8);
+      & img {
+        height: 4.5rem;
+        width: auto;
+      }
+    }
+  }
+</style>

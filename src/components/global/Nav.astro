@@ -1,7 +1,8 @@
 ---
 import Icon from "@/components/media/Icon.astro";
 import NavLink from "@/components/global/NavLink.astro";
-import logo from "@/assets/logo/logo.svg";
+import Button from "@/components/Button.astro";
+import logo from "@/assets/logo/lennycab.svg";
 import { SITE_NAME } from "@/consts.ts";
 
 interface Props {
@@ -9,13 +10,21 @@ interface Props {
   render?: boolean;
   /** Fix the nav over the page. */
   navOverlap?: boolean;
+  /** Remove the bar's background so it floats over the hero. */
+  transparent?: boolean;
 }
 
-const { render = true, navOverlap = false } = Astro.props;
+const { render = true, navOverlap = false, transparent = false } = Astro.props;
 ---
 
 {render && (
-  <header class:list={["nav_wrap", navOverlap && "nav-overlap"]}>
+  <header
+    class:list={[
+      "nav_wrap",
+      navOverlap && "nav-overlap",
+      transparent && "nav_transparent",
+    ]}
+  >
     <div class="nav_inner">
       <a class="nav_logo" href="/" aria-label={SITE_NAME}>
         <Icon src={logo} variant="full-width" />
@@ -32,8 +41,14 @@ const { render = true, navOverlap = false } = Astro.props;
       <nav class="nav_menu" id="nav-menu" aria-label="Main">
         <div class="nav_menu_inner">
           <ul class="nav_links">
-            <NavLink href="/">Home</NavLink>
-            <NavLink href="/example-components">Example Components</NavLink>
+            <NavLink href="/airport-transfers">Airport Transfers</NavLink>
+            <NavLink href="/corporate">Corporate</NavLink>
+            <NavLink href="/safaris">Safaris</NavLink>
+            <NavLink href="/about">About us</NavLink>
+            <NavLink href="/contact">Contact</NavLink>
+            <li class="nav_cta">
+              <Button href="tel:+254705685311">Call to Book</Button>
+            </li>
           </ul>
         </div>
       </nav>
@@ -117,6 +132,11 @@ const { render = true, navOverlap = false } = Astro.props;
       &.nav-overlap {
         position: fixed;
         inset-inline: 0;
+      }
+
+      &.nav_transparent {
+        background-color: transparent;
+        border-bottom: 0;
       }
     }
 
@@ -239,6 +259,10 @@ const { render = true, navOverlap = false } = Astro.props;
       & > li + li {
         border-top: var(--border-width) solid var(--border);
       }
+    }
+
+    .nav_cta {
+      display: flex;
     }
 
     .nav_link {
