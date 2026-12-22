@@ -1,6 +1,6 @@
 ---
 /* Booking form bar: pick-up and drop-off locations, date, time and a
-   submit button on one pill-shaped bar that wraps on small screens. */
+   submit button on one gray bar that reflows across breakpoints. */
 import Icon from "@/components/media/Icon.astro";
 import Button from "@/components/Button.astro";
 import location from "@/assets/icons/location.svg";
@@ -51,7 +51,7 @@ import schedule from "@/assets/icons/schedule.svg";
       <input class="booking-bar_value" type="time" name="time" />
     </span>
   </label>
-  <Button element="button" type="submit">
+  <Button element="button" type="submit" style="grid-area: submit">
     Book Ride
   </Button>
 </form>
@@ -76,23 +76,39 @@ import schedule from "@/assets/icons/schedule.svg";
 <style is:global>
   @layer components {
     .booking-bar_wrap {
-      display: flex;
+      display: grid;
       align-items: center;
       gap: var(--space-0);
-      width: fit-content;
-      max-width: 100%;
+      width: 100%;
       margin-inline: auto;
       padding: var(--space-0);
       background-color: var(--background-3);
       border-radius: var(--radius-small);
-      @media (width < 64rem) {
-        flex-wrap: wrap;
-        width: 100%;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "pickup"
+        "dropoff"
+        "date"
+        "time"
+        "submit";
+      @media (width >= 48rem) {
+        grid-template-columns: 1fr 1.75rem 1fr;
+        grid-template-areas:
+          "pickup swap dropoff"
+          "date . time"
+          "submit submit submit";
+      }
+      @media (width >= 64rem) {
+        width: fit-content;
+        max-width: 100%;
+        grid-template-columns:
+          minmax(0, 20rem) 1.25rem minmax(0, 20rem)
+          auto auto auto;
+        grid-template-areas: "pickup swap dropoff date time submit";
       }
     }
 
     .booking-bar_field {
-      flex: 0 1 20rem;
       min-width: 0;
       display: flex;
       align-items: center;
@@ -103,16 +119,20 @@ import schedule from "@/assets/icons/schedule.svg";
       color: var(--text-2);
       border-radius: calc(var(--radius-small) - var(--space-0));
       cursor: text;
-      &:has(input[type="date"]),
-      &:has(input[type="time"]) {
-        flex: 0 0 auto;
+      &:has([name="pickup"]) {
+        grid-area: pickup;
       }
-      @media (width < 64rem) {
-        flex: 1 1 12rem;
-        &:has(input[type="date"]),
-        &:has(input[type="time"]) {
-          flex: 1 1 auto;
-        }
+      &:has([name="dropoff"]) {
+        grid-area: dropoff;
+      }
+      &:has([type="date"]) {
+        grid-area: date;
+      }
+      &:has([type="time"]) {
+        grid-area: time;
+      }
+      @media (width < 48rem) {
+        min-height: 3.25rem;
       }
     }
 
@@ -154,17 +174,35 @@ import schedule from "@/assets/icons/schedule.svg";
     }
 
     .booking-bar_swap {
-      flex: none;
+      grid-area: dropoff;
+      align-self: start;
+      justify-self: end;
+      z-index: 1;
+      transform: translateY(-50%);
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 1.25rem;
-      padding: 0;
+      width: 2rem;
+      height: 2rem;
+      margin-inline-end: var(--space-3);
+      background-color: var(--background);
       color: var(--text-2);
+      border: var(--border-width) solid var(--border);
       border-radius: var(--radius-round);
+      box-shadow: 0 0.125rem 0.375rem
+        color-mix(in lab, var(--text) 12%, transparent);
       transition: background-color var(--hover-duration) var(--hover-ease);
-      @media (width < 48rem) {
-        display: none;
+      @media (width >= 48rem) {
+        grid-area: swap;
+        align-self: center;
+        width: 1.25rem;
+        height: auto;
+        margin-inline-end: 0;
+        transform: none;
+        z-index: auto;
+        background-color: transparent;
+        border: 0;
+        box-shadow: none;
       }
       @media (hover: hover) {
         &:hover {
