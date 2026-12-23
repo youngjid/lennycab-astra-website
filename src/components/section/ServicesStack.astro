@@ -1,0 +1,146 @@
+---
+/* Services section: an auto-width intro row above a stack of full-width
+   cover cards, one per service. Follows the Section props so it can switch
+   theme. */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Card from "@/components/item/Card.astro";
+import airportImg from "@/assets/images/service-airport.jpg";
+import corporateImg from "@/assets/images/service-corporate.jpg";
+import toursImg from "@/assets/images/service-tours.jpg";
+import schoolImg from "@/assets/images/service-school.jpg";
+import groupImg from "@/assets/images/service-group.jpg";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+>;
+
+const {
+  render = true,
+  theme = "light",
+  paddingTop = "medium",
+  paddingBottom = "medium",
+} = Astro.props;
+
+const services = [
+  {
+    index: "01",
+    category: "Airport rides",
+    heading: "Airport Transfer",
+    text: "Start or finish your trip with a private ride between the airport and your destination.",
+    href: "/services/airport-transfer",
+    image: airportImg,
+    imageAlt: "A LennyCab chauffeur waiting beside a car at the airport",
+  },
+  {
+    index: "02",
+    category: "Business travel",
+    heading: "Corporate Transport",
+    text: "Arrange rides for meetings, visiting clients, and everyday business travel.",
+    href: "/services/corporate-transport",
+    image: corporateImg,
+    imageAlt: "A business traveller working from the back seat of a LennyCab",
+  },
+  {
+    index: "03",
+    category: "Private trips",
+    heading: "Tours & Excursions",
+    text: "Explore Kenya at your own pace, from day trips to upcountry excursions.",
+    href: "/services/tours-excursions",
+    image: toursImg,
+    imageAlt: "A guest watching wildlife through binoculars on a LennyCab tour",
+  },
+  {
+    index: "04",
+    category: "School runs",
+    heading: "School Pickup/Dropoffs",
+    text: "Arrange regular rides to and from school around your family's schedule.",
+    href: "/services/school-runs",
+    image: schoolImg,
+    imageAlt: "A child stepping out of a LennyCab car for the school run",
+  },
+  {
+    index: "05",
+    category: "Group travel",
+    heading: "Group Event/Shuttle Hire",
+    text: "Keep your group together with shuttle hire for conferences, weddings, and other events.",
+    href: "/services/group-shuttle",
+    image: groupImg,
+    imageAlt: "Guests boarding a LennyCab shuttle outside a conference centre",
+  },
+];
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="6"
+>
+  <div class="services-intro">
+    <Eyebrow class="heading-accent text-transform-uppercase">
+      <strong>Services</strong>
+    </Eyebrow>
+    <ContentWrapper variant="auto-width">
+      <Heading tag="h2" variant="h3" maxWidth={17} class="heading-accent">
+        The right ride.<br /><strong>For every journey.</strong>
+      </Heading>
+      <Paragraph slot="column2" maxWidth={32}>
+        From airport arrivals to the school run, find the right ride for your
+        plans in Kenya.
+      </Paragraph>
+    </ContentWrapper>
+  </div>
+
+  <div class="services-stack_wrap">
+    <Grid variant="columns">
+      {services.map((service) => (
+        <div class="services-stack_item">
+          <Card
+            variant="cover"
+            theme="dark"
+            eyebrow={`${service.index} · ${service.category}`}
+            heading={service.heading}
+            text={service.text}
+            buttonLabel="Learn More"
+            buttonHref={service.href}
+            image={service.image}
+            imageAlt={service.imageAlt}
+          />
+        </div>
+      ))}
+    </Grid>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .services-intro {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: var(--space-3);
+    }
+
+    .services-stack_wrap {
+      width: 100%;
+    }
+
+    /* Give each cover card a cinematic proportion; the Card stretches to the
+       wrapper so its photo runs the full width of the stack. */
+    .services-stack_item {
+      display: flex;
+      aspect-ratio: 5 / 3;
+      @media (width < 48rem) {
+        aspect-ratio: 4 / 5;
+      }
+    }
+  }
+</style>

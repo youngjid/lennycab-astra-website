@@ -639,6 +639,9 @@
     },
     "src/components/section/AboutMain.astro": {
       "props": {}
+    },
+    "src/components/section/ServicesStack.astro": {
+      "props": {}
     }
   }
 }

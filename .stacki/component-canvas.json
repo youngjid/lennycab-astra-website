@@ -110,6 +110,13 @@
         }
       }
     },
+    "src/components/section/ServicesStack.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
     "src/components/typography/Paragraph.astro": {
       "frames": {
         "": {
