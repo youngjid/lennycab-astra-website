@@ -103,6 +103,13 @@
         }
       }
     },
+    "src/components/section/AboutMain.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
     "src/components/typography/Paragraph.astro": {
       "frames": {
         "": {

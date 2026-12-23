@@ -636,6 +636,9 @@
     },
     "src/components/global/Footer.astro": {
       "props": {}
+    },
+    "src/components/section/AboutMain.astro": {
+      "props": {}
     }
   }
 }

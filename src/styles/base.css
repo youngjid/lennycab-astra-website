@@ -10,6 +10,7 @@
   --brand-100: #abcfff;
   --brand-500: #0066ff;
   --brand-text: var(--light-100);
+  --slate-700: #334155;
 
   /* Typography primitives */
   --primary-family: var(--font-inter, system-ui, sans-serif);
@@ -340,6 +341,66 @@
   --link-border: var(--border);
   --link-text-hover: var(--text);
   --link-border-hover: var(--text);
+}
+
+.theme-brand-light {
+  color-scheme: light;
+
+  --background: var(--brand-100);
+  --background-2: color-mix(in lab, var(--brand-100), var(--light-100) 15%);
+  --background-3: color-mix(in lab, var(--brand-100), var(--light-100) 30%);
+  --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
+  --text: var(--brand-500);
+  --text-2: color-mix(in lab, var(--brand-500) 60%, transparent);
+  --border: color-mix(in lab, var(--brand-500) 20%, transparent);
+  --heading-accent: color-mix(in srgb, var(--brand-500), black 20%);
+
+  --selection-background: var(--brand-500);
+  --selection-text: var(--light-100);
+
+  --button-background: var(--brand-500);
+  --button-border: var(--button-background);
+  --button-text: var(--light-100);
+  --button-background-hover: color-mix(in lab, var(--brand-500), black 15%);
+  --button-border-hover: var(--button-background-hover);
+  --button-text-hover: var(--light-100);
+
+  --button-2-background: transparent;
+  --button-2-border: var(--border);
+  --button-2-text: var(--brand-500);
+  --button-2-background-hover: var(--brand-500);
+  --button-2-border-hover: var(--button-2-background-hover);
+  --button-2-text-hover: var(--light-100);
+
+  --link-text: var(--brand-500);
+  --link-border: var(--border);
+  --link-text-hover: var(--brand-500);
+  --link-border-hover: var(--brand-500);
+}
+
+/* Headings echo the deep-blue accent used on the CTA panel. */
+.theme-brand-light
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .text-style-display,
+    .text-style-h1,
+    .text-style-h2,
+    .text-style-h3,
+    .text-style-h4,
+    .text-style-h5,
+    .text-style-h6
+  ) {
+  color: var(--heading-accent);
+}
+
+/* Body copy uses a softer slate so it stays legible over the blue. */
+.theme-brand-light p:not(.eyebrow_text) {
+  color: var(--slate-700);
 }
 
 :root,

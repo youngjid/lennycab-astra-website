@@ -1,0 +1,123 @@
+---
+/* About section: the LennyCab story, headline stats and a fleet photo.
+   Follows the Section props so the section can switch theme. */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Img from "@/components/media/Img.astro";
+import photo from "@/assets/images/about-cab.jpg";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+>;
+
+const {
+  render = true,
+  theme = "light",
+  paddingTop = "small",
+  paddingBottom = "small",
+} = Astro.props;
+
+const stats = [
+  "12+ years on the road",
+  "50,000+ rides completed",
+  "98% on-time pickups",
+  "NTSA licensed & fully insured",
+  "24/7 dispatch, every day",
+  "Vetted professional chauffeurs",
+];
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+>
+  <ContentWrapper variant="columns">
+    <Eyebrow class="heading-accent text-transform-uppercase">
+      <strong>Welcome to LennyCab</strong>
+    </Eyebrow>
+    <Heading tag="h2" variant="h3" maxWidth={17}>
+      A decade of getting Kenya to where it needs to be.
+    </Heading>
+    <Paragraph maxWidth={46}>
+      LennyCab Services began with one car and one promise: every ride should
+      feel effortless. Today we run a nationwide fleet of well-kept vehicles
+      with vetted professional chauffeurs who treat your time and safety like
+      their own.
+    </Paragraph>
+    <ul class="about-main_stats">
+      {stats.map((stat) => (
+        <li>{stat}</li>
+      ))}
+    </ul>
+    <figure class="about-main_visual" slot="column2">
+      <Img
+        src={photo}
+        alt="A LennyCab driver in a red shirt standing beside a white LennyCab car"
+        fill
+        position="60% 40%"
+      />
+      <figcaption>Serving Kenya since 2014</figcaption>
+    </figure>
+  </ContentWrapper>
+</Section>
+
+<style is:global>
+  @layer components {
+    .about-main_stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-5);
+      width: 100%;
+      margin-top: var(--space-2);
+      padding: 0;
+      list-style: none;
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+      & > li {
+        padding-block: var(--space-3);
+        border-bottom: var(--border-width) solid var(--border);
+      }
+    }
+
+    .about-main_visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+      overflow: clip;
+      border-radius: var(--radius-main);
+      @media (width >= 64rem) {
+        aspect-ratio: 7 / 8;
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 1;
+        height: 45%;
+        background-image: linear-gradient(
+          to top,
+          color-mix(in lab, var(--dark-900) 75%, transparent),
+          transparent
+        );
+        pointer-events: none;
+      }
+    }
+
+    .about-main_visual figcaption {
+      position: absolute;
+      inset: auto auto var(--space-4) var(--space-4);
+      z-index: 2;
+      color: var(--light-100);
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+    }
+  }
+</style>

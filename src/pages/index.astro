@@ -3,6 +3,7 @@ import Layout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/wrapper/Section.astro";
 import HeroBooking from "@/components/section/HeroBooking.astro";
 import TrustedLogos from "@/components/content/TrustedLogos.astro";
+import AboutMain from "@/components/section/AboutMain.astro";
 ---
 
 <Layout theme="dark" navOverlap navTransparent>
@@ -12,4 +13,6 @@ import TrustedLogos from "@/components/content/TrustedLogos.astro";
   <Section theme="light" paddingTop="small" paddingBottom="small">
     <TrustedLogos />
   </Section>
+  {/* About */}
+  <AboutMain theme="brand-light" />
 </Layout>
