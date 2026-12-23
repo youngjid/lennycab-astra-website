@@ -73,7 +73,7 @@ import phone from "@/assets/icons/phone.svg";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
       background-size: 10rem 10rem;
       background-repeat: repeat;
     }
@@ -88,23 +88,24 @@ import phone from "@/assets/icons/phone.svg";
           transparent 25%
         ),
         radial-gradient(
-          ellipse 40% 30% at 15% 75%,
+          ellipse 40% 25% at 15% 85%,
           color-mix(in lab, var(--heading-accent) 55%, transparent),
           transparent 70%
         ),
         radial-gradient(
-          ellipse 50% 30% at 50% 90%,
+          ellipse 50% 25% at 50% 97%,
           color-mix(in lab, var(--heading-accent) 60%, transparent),
           transparent 75%
         ),
         radial-gradient(
-          ellipse 35% 40% at 92% 60%,
+          ellipse 35% 25% at 92% 82%,
           color-mix(in lab, var(--heading-accent) 50%, transparent),
           transparent 70%
         ),
         linear-gradient(
           to bottom,
-          transparent 45%,
+          transparent 52%,
+          color-mix(in lab, var(--heading-accent) 70%, transparent) 75%,
           color-mix(in lab, var(--heading-accent) 85%, transparent) 88%,
           var(--heading-accent) 100%
         );

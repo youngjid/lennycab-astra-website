@@ -10,6 +10,20 @@
         "emphasis"
       ]
     },
+    "src/components/content/BookingBar.astro": {
+      "frames": {
+        "": {
+          "width": 1200
+        }
+      }
+    },
+    "src/components/content/TrustedLogos.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
     "src/components/form/Choice.astro": {
       "split": [
         "variant",
@@ -26,6 +40,13 @@
       "frames": {
         "": {
           "width": 500
+        }
+      }
+    },
+    "src/components/global/Footer.astro": {
+      "frames": {
+        "": {
+          "width": 1440
         }
       }
     },
@@ -67,6 +88,20 @@
     },
     "src/components/media/Img.astro": {
       "split": []
+    },
+    "src/components/section/CtaBooking.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
+    "src/components/section/HeroBooking.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
     },
     "src/components/typography/Paragraph.astro": {
       "frames": {

@@ -9,7 +9,7 @@ import calendar from "@/assets/icons/calendar.svg";
 import schedule from "@/assets/icons/schedule.svg";
 ---
 
-<form class="booking-bar_wrap theme-invert" action="#">
+<form class="booking-bar_wrap theme-invert" id="book" action="#">
   <label class="booking-bar_field">
     <Icon src={location} variant="small" />
     <span class="booking-bar_text">
@@ -74,6 +74,15 @@ import schedule from "@/assets/icons/schedule.svg";
         pickup.placeholder,
       ];
     });
+
+    for (const field of bar.querySelectorAll<HTMLInputElement>(
+      'input[type="date"], input[type="time"]',
+    )) {
+      const sync = () => field.classList.toggle("is-empty", !field.value);
+      sync();
+      field.addEventListener("input", sync);
+      field.addEventListener("change", sync);
+    }
   }
 </script>
 
@@ -155,7 +164,7 @@ import schedule from "@/assets/icons/schedule.svg";
     .booking-bar_label {
       font-size: var(--text-small);
       line-height: var(--line-height-medium);
-      color: var(--text-2);
+      color: var(--text);
     }
 
     .booking-bar_value {
@@ -166,11 +175,14 @@ import schedule from "@/assets/icons/schedule.svg";
       border: 0;
       font: inherit;
       font-size: var(--text-small);
-      font-weight: var(--primary-medium);
+      font-weight: var(--primary-regular);
       line-height: var(--line-height-medium);
       color: var(--text);
       &::placeholder {
-        color: var(--text);
+        color: color-mix(in lab, var(--text) 45%, transparent);
+      }
+      &.is-empty {
+        color: color-mix(in lab, var(--text) 45%, transparent);
       }
       &:focus-visible {
         outline: none;

@@ -1,6 +1,13 @@
 ---
 import Icon from "@/components/media/Icon.astro";
-import logo from "@/assets/logo/lennycab.svg";
+import Img from "@/components/media/Img.astro";
+import logo from "@/assets/logo/lennycab-white.svg";
+import skyline from "@/assets/images/footer-skyline-navy.svg";
+import x from "@/assets/icons/x.svg";
+import facebook from "@/assets/icons/facebook.svg";
+import instagram from "@/assets/icons/instagram.svg";
+import linkedin from "@/assets/icons/linkedin.svg";
+import CtaBooking from "@/components/section/CtaBooking.astro";
 import { SITE_NAME } from "@/consts.ts";
 
 interface Props {
@@ -9,115 +16,270 @@ interface Props {
 }
 
 const { render = true } = Astro.props;
+
+const socials = [
+  { label: "X", href: "#", icon: x },
+  { label: "Facebook", href: "#", icon: facebook },
+  { label: "Instagram", href: "#", icon: instagram },
+  { label: "LinkedIn", href: "#", icon: linkedin },
+];
+
+const services = [
+  { label: "Airport Transfers", href: "/airport-transfers" },
+  { label: "Corporate Transport", href: "/corporate" },
+  { label: "Safari Cabs", href: "/safaris" },
+  { label: "One Way Trips", href: "/one-way-trips" },
+  { label: "Long Term Hire", href: "/long-term-hire" },
+  { label: "Monthly Hire", href: "/monthly-hire" },
+];
+
+const company = [
+  { label: "Fleet", href: "/fleet" },
+  { label: "Why Choose Us", href: "/why-choose-us" },
+  { label: "How it Works", href: "/how-it-works" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
+];
 ---
 
 {render && (
-  <footer class="footer_wrap">
-    <div class="footer_inner">
-      <div class="footer_top">
-        <a class="footer_logo" href="/" aria-label={SITE_NAME}>
-          <Icon src={logo} variant="full-width" />
-        </a>
-        <nav aria-label="Footer">
-          <ul class="footer_links">
-            <li>
-              <a class="footer_link" href="/">
-                Home
-              </a>
-            </li>
-            <li>
-              <a class="footer_link" href="/example-components">
-                Example Components
-              </a>
-            </li>
+  <footer class="footer_wrap theme-brand">
+    <CtaBooking />
+    <div class="footer_body">
+      <div class="footer_blue" aria-hidden="true"></div>
+      <div class="footer_haze" aria-hidden="true"></div>
+      <div class="footer_inner">
+        <div class="footer_brand">
+          <a class="footer_logo" href="/" aria-label={SITE_NAME}>
+            <Icon src={logo} variant="full-width" />
+          </a>
+          <p class="footer_text">
+            Reliable cab services, airport transfers, corporate transport, and
+            safaris across Kenya.
+          </p>
+          <ul class="footer_social">
+            {socials.map((social) => (
+              <li>
+                <a
+                  class="footer_social_link"
+                  href={social.href}
+                  aria-label={social.label}
+                >
+                  <Icon src={social.icon} variant="small" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <nav class="footer_col" aria-label="Services">
+          <h2 class="footer_title">Services</h2>
+          <ul class="footer_list">
+            {services.map((link) => (
+              <li>
+                <a class="footer_link" href={link.href}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
+        <nav class="footer_col" aria-label="Company">
+          <h2 class="footer_title">Company</h2>
+          <ul class="footer_list">
+            {company.map((link) => (
+              <li>
+                <a class="footer_link" href={link.href}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="footer_col">
+          <h2 class="footer_title">Contact</h2>
+          <ul class="footer_list">
+            <li>
+              <a class="footer_link" href="tel:+254705685311">
+                +254 705 685 311
+              </a>
+            </li>
+            <li>
+              <a class="footer_link" href="mailto:info@lennycab.com">
+                info@lennycab.com
+              </a>
+            </li>
+            <li>Nairobi, Kenya</li>
+            <li>Daily: 24 Hours</li>
+          </ul>
+          <a class="footer_link" href="/privacy-policy">
+            Privacy Policy
+          </a>
+        </div>
       </div>
-      <div class="footer_bottom">
-        <p class="footer_copyright text-style-small">
-          &copy; <span id="year">{new Date().getFullYear()}</span>&#160;
-          {SITE_NAME}
-        </p>
-      </div>
+      <Img
+        class="footer_skyline"
+        src={skyline}
+        alt=""
+        width={4689}
+        height={1064}
+        transparent
+      />
     </div>
   </footer>
 )}
 
-<script>
-  const year = document.querySelector<HTMLSpanElement>("#year");
-
-  if (year) {
-    year.textContent = new Date().getFullYear().toString();
-  }
-</script>
-
 <style is:global>
   @layer components {
     .footer_wrap {
-      display: flex;
-      justify-content: center;
-      padding-block: var(--section-space-small);
-      padding-inline: var(--site-margin);
+      position: relative;
+      overflow: clip;
+      background-color: var(--text);
+    }
+
+    .footer_body {
+      position: relative;
+    }
+
+    .footer_blue {
+      position: absolute;
+      z-index: 0;
+      top: 2.5rem;
+      left: -8rem;
+      width: calc(100vw + 16rem);
+      height: 100%;
+      border-top-left-radius: 31.25rem;
+      border-top-right-radius: 31.25rem;
       background-color: var(--background);
-      color: var(--text);
-      border-top: var(--border-width) solid var(--border);
+      filter: blur(6rem);
+      -webkit-filter: blur(6rem);
+      @media (width >= 40rem) {
+        left: -18rem;
+        width: calc(100vw + 36rem);
+      }
+    }
+
+    .footer_haze {
+      position: absolute;
+      z-index: 0;
+      bottom: 0;
+      width: 100%;
+      height: 15rem;
+      border-radius: var(--radius-round);
+      background-color: color-mix(in lab, var(--text) 30%, transparent);
+      filter: blur(4.375rem);
+      -webkit-filter: blur(4.375rem);
+      @media (width >= 40rem) {
+        width: 50rem;
+        height: 27.5rem;
+      }
     }
 
     .footer_inner {
-      width: 100%;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-7) var(--space-6);
+      width: var(--site-width);
       max-width: var(--max-width-main);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-6);
+      margin-inline: auto;
+      padding-top: var(--space-8);
+      padding-bottom: clamp(6rem, 23vw, 30rem);
+      @media (width >= 48rem) {
+        grid-template-columns: 1fr 1fr;
+      }
+      @media (width >= 64rem) {
+        grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+      }
     }
 
-    .footer_top {
+    .footer_brand {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4) var(--space-6);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
     }
 
     .footer_logo {
-      display: block;
+      display: flex;
       width: 7.5rem;
-      max-width: 100%;
       transition: opacity var(--hover-duration) var(--hover-ease);
       @media (hover: hover) {
         &:hover {
-          opacity: 0.6;
+          opacity: 0.7;
         }
       }
     }
 
-    .footer_links {
+    .footer_text {
+      max-width: 24rem;
+    }
+
+    .footer_social {
       display: flex;
-      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .footer_social_link {
+      display: flex;
       align-items: center;
-      gap: var(--space-4);
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: var(--border-width) solid
+        color-mix(in lab, currentcolor 50%, transparent);
+      border-radius: var(--radius-small);
+      transition: background-color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          background-color: color-mix(in lab, var(--text) 15%, transparent);
+        }
+      }
+    }
+
+    .footer_col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .footer_title {
+      font-family: inherit;
       font-size: var(--text-small);
-      font-weight: var(--primary-medium);
+      font-weight: var(--primary-semibold);
+      line-height: var(--line-height-medium);
+    }
+
+    .footer_list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      font-size: var(--text-small);
     }
 
     .footer_link {
-      color: var(--text-2);
-      text-decoration: none;
-      transition: color var(--hover-duration) var(--hover-ease);
+      transition: opacity var(--hover-duration) var(--hover-ease);
       @media (hover: hover) {
         &:hover {
-          color: var(--text);
+          opacity: 0.7;
         }
       }
     }
 
-    .footer_bottom {
-      padding-top: var(--space-4);
-      border-top: var(--border-width) solid var(--border);
+    .footer_legal {
+      font-size: var(--text-small);
     }
 
-    .footer_copyright {
-      color: var(--text-2);
+    .footer_skyline {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
     }
   }
 </style>

@@ -621,6 +621,21 @@
           "richText": true
         }
       }
+    },
+    "src/components/section/HeroBooking.astro": {
+      "props": {}
+    },
+    "src/components/section/CtaBooking.astro": {
+      "props": {}
+    },
+    "src/components/content/BookingBar.astro": {
+      "props": {}
+    },
+    "src/components/content/TrustedLogos.astro": {
+      "props": {}
+    },
+    "src/components/global/Footer.astro": {
+      "props": {}
     }
   }
 }
