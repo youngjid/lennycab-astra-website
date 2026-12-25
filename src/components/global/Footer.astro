@@ -1,4 +1,5 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/media/Icon.astro";
 import Img from "@/components/media/Img.astro";
 import logo from "@/assets/logo/lennycab-white.svg";
@@ -10,12 +11,12 @@ import linkedin from "@/assets/icons/linkedin.svg";
 import CtaBooking from "@/components/section/CtaBooking.astro";
 import { SITE_NAME } from "@/consts.ts";
 
-interface Props {
+interface Props extends HTMLAttributes<"footer"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
 }
 
-const { render = true } = Astro.props;
+const { render = true, class: className, ...rest } = Astro.props;
 
 const socials = [
   { label: "X", href: "#", icon: x },
@@ -44,7 +45,7 @@ const company = [
 ---
 
 {render && (
-  <footer class="footer_wrap theme-brand">
+  <footer class:list={["footer_wrap theme-brand", className]} {...rest}>
     <CtaBooking />
     <div class="footer_body">
       <div class="footer_blue" aria-hidden="true"></div>

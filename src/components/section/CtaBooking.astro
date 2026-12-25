@@ -1,39 +1,49 @@
 ---
 /* Call-to-action panel inviting visitors to start a booking, with a car that
    drives in from the left when the panel enters view. Composed inside the footer. */
+import type { HTMLAttributes } from "astro/types";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Button from "@/components/Button.astro";
 import Img from "@/components/media/Img.astro";
 import car from "@/assets/images/cta-car.webp";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true, class: className, ...rest } = Astro.props;
 ---
 
-<div class="cta-booking_wrap theme-light">
-  <div class="cta-booking_panel">
-    <div class="cta-booking_content">
-      <Heading tag="h2" variant="h4" class="heading-accent">
-        <strong>Ready to Book Your Next Ride?</strong>
-      </Heading>
-      <Paragraph variant="main">
-        Get reliable, affordable, and comfortable cab services across Kenya.
-        <br />
-        Book your ride today and travel with confidence.
-      </Paragraph>
-      <ButtonWrapper>
-        <Button href="#book">Get Started</Button>
-      </ButtonWrapper>
+{render && (
+  <div class:list={["cta-booking_wrap theme-light", className]} {...rest}>
+    <div class="cta-booking_panel">
+      <div class="cta-booking_content">
+        <Heading tag="h2" variant="h4" class="heading-accent">
+          <strong>Ready to Book Your Next Ride?</strong>
+        </Heading>
+        <Paragraph variant="main">
+          Get reliable, affordable, and comfortable cab services across Kenya.
+          <br />
+          Book your ride today and travel with confidence.
+        </Paragraph>
+        <ButtonWrapper>
+          <Button href="#book">Get Started</Button>
+        </ButtonWrapper>
+      </div>
+      <Img
+        class="cta-booking_car"
+        src={car}
+        alt="White car seen from above"
+        width={1007}
+        height={588}
+        transparent
+      />
     </div>
-    <Img
-      class="cta-booking_car"
-      src={car}
-      alt="White car seen from above"
-      width={1007}
-      height={588}
-      transparent
-    />
   </div>
-</div>
+)}
 
 <script>
   for (const wrap of document.querySelectorAll<HTMLElement>(

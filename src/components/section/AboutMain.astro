@@ -1,7 +1,7 @@
 ---
 /* About section: the LennyCab story, headline stats and a fleet photo.
    Follows the Section props so the section can switch theme. */
-import type { ComponentProps } from "astro/types";
+import type { ComponentProps, HTMLAttributes } from "astro/types";
 import Section from "@/components/wrapper/Section.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
@@ -13,13 +13,16 @@ import photo from "@/assets/images/about-cab.jpg";
 type Props = Pick<
   ComponentProps<typeof Section>,
   "render" | "theme" | "paddingTop" | "paddingBottom"
->;
+> &
+  HTMLAttributes<"section">;
 
 const {
   render = true,
   theme = "light",
   paddingTop = "small",
   paddingBottom = "small",
+  class: className,
+  ...rest
 } = Astro.props;
 
 const stats = [
@@ -37,6 +40,8 @@ const stats = [
   theme={theme}
   paddingTop={paddingTop}
   paddingBottom={paddingBottom}
+  class={className}
+  {...rest}
 >
   <ContentWrapper variant="columns">
     <Eyebrow class="heading-accent text-transform-uppercase">

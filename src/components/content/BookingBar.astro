@@ -1,60 +1,75 @@
 ---
 /* Booking form bar: pick-up and drop-off locations, date, time and a
    submit button on one gray bar that reflows across breakpoints. */
+import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/media/Icon.astro";
 import Button from "@/components/Button.astro";
 import location from "@/assets/icons/location.svg";
 import swap from "@/assets/icons/swap.svg";
 import calendar from "@/assets/icons/calendar.svg";
 import schedule from "@/assets/icons/schedule.svg";
+
+interface Props extends HTMLAttributes<"form"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true, class: className, ...rest } = Astro.props;
 ---
 
-<form class="booking-bar_wrap theme-invert" id="book" action="#">
-  <label class="booking-bar_field">
-    <Icon src={location} variant="small" />
-    <span class="booking-bar_text">
-      <span class="booking-bar_label">Pick-up location</span>
-      <input
-        class="booking-bar_value"
-        type="text"
-        name="pickup"
-        placeholder="Airport, city or station"
-      />
-    </span>
-  </label>
-  <button class="booking-bar_swap" type="button" aria-label="Swap locations">
-    <Icon src={swap} variant="small" />
-  </button>
-  <label class="booking-bar_field">
-    <Icon src={location} variant="small" />
-    <span class="booking-bar_text">
-      <span class="booking-bar_label">Drop-off location</span>
-      <input
-        class="booking-bar_value"
-        type="text"
-        name="dropoff"
-        placeholder="Hotel, office, home"
-      />
-    </span>
-  </label>
-  <label class="booking-bar_field">
-    <Icon src={calendar} variant="small" />
-    <span class="booking-bar_text">
-      <span class="booking-bar_label">Pick-up date</span>
-      <input class="booking-bar_value" type="date" name="date" />
-    </span>
-  </label>
-  <label class="booking-bar_field">
-    <Icon src={schedule} variant="small" />
-    <span class="booking-bar_text">
-      <span class="booking-bar_label">Time</span>
-      <input class="booking-bar_value" type="time" name="time" />
-    </span>
-  </label>
-  <Button element="button" type="submit" style="grid-area: submit">
-    Book Ride
-  </Button>
-</form>
+{render && (
+  <form
+    class:list={["booking-bar_wrap theme-invert", className]}
+    id="book"
+    action="#"
+    {...rest}
+  >
+    <label class="booking-bar_field">
+      <Icon src={location} variant="small" />
+      <span class="booking-bar_text">
+        <span class="booking-bar_label">Pick-up location</span>
+        <input
+          class="booking-bar_value"
+          type="text"
+          name="pickup"
+          placeholder="Airport, city or station"
+        />
+      </span>
+    </label>
+    <button class="booking-bar_swap" type="button" aria-label="Swap locations">
+      <Icon src={swap} variant="small" />
+    </button>
+    <label class="booking-bar_field">
+      <Icon src={location} variant="small" />
+      <span class="booking-bar_text">
+        <span class="booking-bar_label">Drop-off location</span>
+        <input
+          class="booking-bar_value"
+          type="text"
+          name="dropoff"
+          placeholder="Hotel, office, home"
+        />
+      </span>
+    </label>
+    <label class="booking-bar_field">
+      <Icon src={calendar} variant="small" />
+      <span class="booking-bar_text">
+        <span class="booking-bar_label">Pick-up date</span>
+        <input class="booking-bar_value" type="date" name="date" />
+      </span>
+    </label>
+    <label class="booking-bar_field">
+      <Icon src={schedule} variant="small" />
+      <span class="booking-bar_text">
+        <span class="booking-bar_label">Time</span>
+        <input class="booking-bar_value" type="time" name="time" />
+      </span>
+    </label>
+    <Button element="button" type="submit" style="grid-area: submit">
+      Book Ride
+    </Button>
+  </form>
+)}
 
 <script>
   for (const bar of document.querySelectorAll<HTMLFormElement>(

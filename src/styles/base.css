@@ -7,7 +7,11 @@
   --dark-700: #453e42;
   --dark-800: #2f2b2d;
   --dark-900: #1f1d1e;
+  --dark-950: #061224;
+  --brand-50: #ebf2fe;
   --brand-100: #abcfff;
+  --brand-200: #b9d5ff;
+  --brand-400: #2970fe;
   --brand-500: #0066ff;
   --brand-text: var(--light-100);
 
@@ -283,6 +287,12 @@
   --text-2: color-mix(in lab, currentcolor 60%, transparent);
   --border: color-mix(in lab, var(--text) 20%, transparent);
   --heading-accent: var(--brand-500);
+
+  --media-shade: var(--dark-950);
+  --media-glow: var(--brand-400);
+  --media-accent: var(--brand-500);
+  --media-text: var(--brand-50);
+  --media-icon: var(--brand-200);
 
   --selection-background: var(--text);
   --selection-text: var(--background);

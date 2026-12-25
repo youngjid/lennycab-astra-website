@@ -17,6 +17,13 @@
         }
       }
     },
+    "src/components/content/ServiceCard.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
     "src/components/content/TrustedLogos.astro": {
       "frames": {
         "": {
@@ -47,6 +54,27 @@
       "frames": {
         "": {
           "width": 1440
+        }
+      }
+    },
+    "src/components/global/Nav.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
+    "src/components/global/NavLink.astro": {
+      "frames": {
+        "": {
+          "width": 500
+        }
+      }
+    },
+    "src/components/global/SkipLink.astro": {
+      "frames": {
+        "": {
+          "width": 500
         }
       }
     },
@@ -89,6 +117,14 @@
     "src/components/media/Img.astro": {
       "split": []
     },
+    "src/components/media/Overlay.astro": {
+      "frames": {
+        "": {
+          "width": 800,
+          "height": 450
+        }
+      }
+    },
     "src/components/section/CtaBooking.astro": {
       "frames": {
         "": {
@@ -121,6 +157,16 @@
       "frames": {
         "": {
           "width": 1600
+        }
+      }
+    },
+    "src/components/utility/BaseHead.astro": {
+      "split": []
+    },
+    "src/components/utility/FormattedDate.astro": {
+      "frames": {
+        "": {
+          "width": 500
         }
       }
     },

@@ -1,0 +1,249 @@
+---
+/* A full-bleed service card: photo with gradient overlays, noise, numbered badge,
+   category, title, description and a Learn More link. */
+import type { HTMLAttributes } from "astro/types";
+import Img from "@/components/media/Img.astro";
+import Button from "@/components/Button.astro";
+
+type Props = HTMLAttributes<"article"> & {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Two-digit index shown in the badge. */
+  index: string;
+  /** Service category label. */
+  category: string;
+  /** Service name. */
+  heading: string;
+  /** Short description. */
+  text: string;
+  /** Destination of the card link. */
+  href: string;
+  /** Card image. */
+  image: ImageMetadata;
+  /** Image alt text. Omit for decorative images. */
+  imageAlt?: string;
+};
+
+const {
+  render = true,
+  index,
+  category,
+  heading,
+  text,
+  href,
+  image,
+  imageAlt,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && index && category && heading && text && href && image && (
+  <article class:list={["service-card_wrap theme-dark", className]} {...rest}>
+    <div class="service-card_media">
+      <Img src={image} alt={imageAlt} fill position="50% 45%" />
+      <div class="service-card_noise" aria-hidden="true"></div>
+    </div>
+    <div class="service-card_content">
+      <p class="service-card_meta">
+        <span class="service-card_index text-style-small" aria-hidden="true">
+          {index}
+        </span>
+        <span class="service-card_category text-style-small">{category}</span>
+      </p>
+      <div class="service-card_description">
+        <h3 class="service-card_title text-style-h3">{heading}</h3>
+        <p class="service-card_text text-style-large">{text}</p>
+      </div>
+      <Button variant="link" href={href}>
+        Learn More
+        <span class="service-card_arrow" aria-hidden="true">
+          ↗
+        </span>
+      </Button>
+    </div>
+  </article>
+)}
+
+<style is:global>
+  @layer components {
+    .service-card_wrap {
+      --_radius: 1.125rem;
+      --_pad-block: clamp(var(--space-6), 5.28vw, 4.75rem);
+      --_pad-inline: clamp(var(--space-5), 8.33vw, 7.5rem);
+      --_pad-end: clamp(var(--space-7), 7.5vw, 6.75rem);
+      --_meta-size: 0.8125rem;
+      --_title-size: clamp(2rem, 2.78vw, 2.5rem);
+      --_text-size: clamp(1rem, 1.32vw, 1.1875rem);
+      --_link-size: 1.0625rem;
+      --_arrow-size: 1.125rem;
+      --_arrow-leading: 1.25;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 5 / 3;
+      padding: var(--_pad-block) var(--_pad-inline) var(--_pad-end);
+      overflow: clip;
+      border-radius: var(--_radius);
+      isolation: isolate;
+      color: var(--text);
+      text-decoration: none;
+      @media (width < 48rem) {
+        --_pad-block: var(--space-6);
+        --_pad-inline: var(--space-4);
+        --_pad-end: var(--space-6);
+        aspect-ratio: 4 / 5;
+      }
+      @media (width < 30rem) {
+        --_title-size: 1.75rem;
+      }
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        border-radius: inherit;
+      }
+
+      &::before {
+        background-image: linear-gradient(
+          to right,
+          color-mix(in lab, var(--media-shade) 38%, transparent) 0%,
+          color-mix(in lab, var(--media-shade) 13%, transparent) 48%,
+          transparent 100%
+        );
+      }
+
+      &::after {
+        background-image: linear-gradient(
+          to bottom,
+          transparent 54.3%,
+          color-mix(in lab, var(--media-glow) 90%, transparent) 94.7%
+        );
+      }
+
+      @media (hover: hover) {
+        &:hover .service-card_media > img {
+          scale: 1.04;
+        }
+        &:hover .service-card_arrow {
+          translate: 0.25rem 0;
+        }
+      }
+    }
+
+    .service-card_media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      & > img {
+        width: 100%;
+        height: 100%;
+        transition: scale calc(var(--hover-duration) * 2) var(--hover-ease);
+      }
+    }
+
+    /* Noise overlay matching the design: monotone, 25% opacity */
+    .service-card_noise {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E");
+      background-size: 10rem 10rem;
+      background-repeat: repeat;
+    }
+
+    .service-card_content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+      width: 100%;
+      max-width: 68.75rem;
+      font-size: var(--_link-size);
+    }
+
+    .service-card_meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0;
+    }
+
+    .service-card_index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2rem;
+      border-radius: var(--radius-small);
+      background-color: var(--media-accent);
+      color: var(--text);
+      font-size: var(--_meta-size);
+      font-weight: var(--primary-semibold);
+      line-height: var(--line-height-large);
+      box-shadow:
+        inset 0 0.5625rem 0.57rem color-mix(in lab, white 25%, transparent),
+        inset 0 -0.1875rem 0.25rem color-mix(in lab, white 25%, transparent),
+        0 0.25rem 0.25rem color-mix(in lab, black 5%, transparent),
+        inset 0 0 0.25rem color-mix(in lab, white 50%, transparent);
+    }
+
+    .service-card_category {
+      font-size: var(--_meta-size);
+      font-weight: var(--primary-semibold);
+      line-height: var(--line-height-large);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .service-card_description {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      width: 100%;
+    }
+
+    .service-card_title {
+      margin: 0;
+      font-size: var(--_title-size);
+      font-weight: var(--primary-semibold);
+      line-height: var(--line-height-medium);
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    .service-card_text {
+      --_text-leading: 1.45;
+      max-width: 35rem;
+      margin: 0;
+      font-size: var(--_text-size);
+      line-height: var(--_text-leading);
+      letter-spacing: -0.015em;
+      color: var(--media-text);
+      @media (width < 48rem) {
+        max-width: none;
+        line-height: var(--line-height-huge);
+      }
+    }
+
+    .service-card_arrow {
+      display: inline-block;
+      color: var(--media-icon);
+      font-size: var(--_arrow-size);
+      font-weight: var(--primary-semibold);
+      line-height: var(--_arrow-leading);
+      transition: translate var(--hover-duration) var(--hover-ease);
+    }
+  }
+</style>

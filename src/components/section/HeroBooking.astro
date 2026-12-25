@@ -1,6 +1,7 @@
 ---
 /* Hero section with a photo background, Google rating badge, headline,
    call CTA and the booking bar pinned to its bottom. */
+import type { ComponentProps, HTMLAttributes } from "astro/types";
 import Section from "@/components/wrapper/Section.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
@@ -10,17 +11,37 @@ import Img from "@/components/media/Img.astro";
 import Icon from "@/components/media/Icon.astro";
 import Button from "@/components/Button.astro";
 import BookingBar from "@/components/content/BookingBar.astro";
+import { mergeStyle } from "@/utils/style.ts";
 import hero from "@/assets/images/hero-car.webp";
 import google from "@/assets/icons/google.svg";
 import phone from "@/assets/icons/phone.svg";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> &
+  HTMLAttributes<"section">;
+
+const {
+  render = true,
+  theme = "dark",
+  paddingTop = "navoverlap",
+  paddingBottom = "small",
+  class: className,
+  style,
+  ...rest
+} = Astro.props;
 ---
 
 <Section
-  theme="dark"
-  paddingTop="navoverlap"
-  paddingBottom="small"
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
   containerClass="hero-booking_layout"
-  style="min-height: 100svh;"
+  class={className}
+  style={mergeStyle("min-height: 100svh;", style)}
+  {...rest}
 >
   <Fragment slot="background">
     <Img
