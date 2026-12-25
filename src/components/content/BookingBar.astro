@@ -1,0 +1,245 @@
+---
+/* Booking form bar: pick-up and drop-off locations, date, time and a
+   submit button on one gray bar that reflows across breakpoints. */
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/media/Icon.astro";
+import Button from "@/components/Button.astro";
+import location from "@/assets/icons/location.svg";
+import swap from "@/assets/icons/swap.svg";
+import calendar from "@/assets/icons/calendar.svg";
+import schedule from "@/assets/icons/schedule.svg";
+
+interface Props extends HTMLAttributes<"form"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true, class: className, ...rest } = Astro.props;
+---
+
+{render && (
+  <form
+    class:list={["booking-bar_wrap theme-invert", className]}
+    id="book"
+    action="#"
+    {...rest}
+  >
+    <label class="booking-bar_field">
+      <Icon src={location} variant="small" />
+      <span class="booking-bar_text">
+        <span class="booking-bar_label">Pick-up location</span>
+        <input
+          class="booking-bar_value"
+          type="text"
+          name="pickup"
+          placeholder="Airport, city or station"
+        />
+      </span>
+    </label>
+    <button class="booking-bar_swap" type="button" aria-label="Swap locations">
+      <Icon src={swap} variant="small" />
+    </button>
+    <label class="booking-bar_field">
+      <Icon src={location} variant="small" />
+      <span class="booking-bar_text">
+        <span class="booking-bar_label">Drop-off location</span>
+        <input
+          class="booking-bar_value"
+          type="text"
+          name="dropoff"
+          placeholder="Hotel, office, home"
+        />
+      </span>
+    </label>
+    <label class="booking-bar_field">
+      <Icon src={calendar} variant="small" />
+      <span class="booking-bar_text">
+        <span class="booking-bar_label">Pick-up date</span>
+        <input class="booking-bar_value" type="date" name="date" />
+      </span>
+    </label>
+    <label class="booking-bar_field">
+      <Icon src={schedule} variant="small" />
+      <span class="booking-bar_text">
+        <span class="booking-bar_label">Time</span>
+        <input class="booking-bar_value" type="time" name="time" />
+      </span>
+    </label>
+    <Button element="button" type="submit" style="grid-area: submit">
+      Book Ride
+    </Button>
+  </form>
+)}
+
+<script>
+  for (const bar of document.querySelectorAll<HTMLFormElement>(
+    ".booking-bar_wrap",
+  )) {
+    const swap = bar.querySelector<HTMLButtonElement>(".booking-bar_swap");
+    const pickup = bar.querySelector<HTMLInputElement>('input[name="pickup"]');
+    const dropoff = bar.querySelector<HTMLInputElement>(
+      'input[name="dropoff"]',
+    );
+
+    swap?.addEventListener("click", () => {
+      if (!pickup || !dropoff) return;
+      [pickup.value, dropoff.value] = [dropoff.value, pickup.value];
+      [pickup.placeholder, dropoff.placeholder] = [
+        dropoff.placeholder,
+        pickup.placeholder,
+      ];
+    });
+
+    for (const field of bar.querySelectorAll<HTMLInputElement>(
+      'input[type="date"], input[type="time"]',
+    )) {
+      const sync = () => field.classList.toggle("is-empty", !field.value);
+      sync();
+      field.addEventListener("input", sync);
+      field.addEventListener("change", sync);
+    }
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .booking-bar_wrap {
+      display: grid;
+      align-items: stretch;
+      gap: var(--space-0);
+      width: 100%;
+      margin-inline: auto;
+      padding: var(--space-0);
+      background-color: var(--background-3);
+      border-radius: var(--radius-small);
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "pickup"
+        "dropoff"
+        "date"
+        "time"
+        "submit";
+      @media (width >= 48rem) {
+        grid-template-columns: 1fr 1.75rem 1fr;
+        grid-template-areas:
+          "pickup swap dropoff"
+          "date . time"
+          "submit submit submit";
+      }
+      @media (width >= 64rem) {
+        width: fit-content;
+        max-width: 100%;
+        grid-template-columns:
+          minmax(0, 20rem) 1.25rem minmax(0, 20rem)
+          auto auto auto;
+        grid-template-areas: "pickup swap dropoff date time submit";
+      }
+    }
+
+    .booking-bar_field {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: var(--space-7);
+      padding-inline: var(--space-3);
+      background-color: var(--background);
+      color: var(--text-2);
+      border-radius: calc(var(--radius-small) - var(--space-0));
+      cursor: text;
+      &:has([name="pickup"]) {
+        grid-area: pickup;
+      }
+      &:has([name="dropoff"]) {
+        grid-area: dropoff;
+      }
+      &:has([type="date"]) {
+        grid-area: date;
+      }
+      &:has([type="time"]) {
+        grid-area: time;
+      }
+      @media (width < 48rem) {
+        min-height: 3.25rem;
+      }
+    }
+
+    .booking-bar_field:has(:focus-visible) {
+      outline: var(--focus-width) solid currentcolor;
+      outline-offset: var(--focus-offset-inner);
+    }
+
+    .booking-bar_text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .booking-bar_label {
+      font-size: var(--text-small);
+      line-height: var(--line-height-medium);
+      color: var(--text);
+    }
+
+    .booking-bar_value {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      background-color: transparent;
+      border: 0;
+      font: inherit;
+      font-size: var(--text-small);
+      font-weight: var(--primary-regular);
+      line-height: var(--line-height-medium);
+      color: var(--text);
+      &::placeholder {
+        color: color-mix(in lab, var(--text) 45%, transparent);
+      }
+      &.is-empty {
+        color: color-mix(in lab, var(--text) 45%, transparent);
+      }
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    .booking-bar_swap {
+      grid-area: dropoff;
+      align-self: start;
+      justify-self: end;
+      z-index: 1;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      margin-inline-end: var(--space-3);
+      background-color: var(--background);
+      color: var(--text-2);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-round);
+      box-shadow: 0 0.125rem 0.375rem
+        color-mix(in lab, var(--text) 12%, transparent);
+      transition: background-color var(--hover-duration) var(--hover-ease);
+      @media (width >= 48rem) {
+        grid-area: swap;
+        align-self: center;
+        width: 1.25rem;
+        height: auto;
+        margin-inline-end: 0;
+        transform: none;
+        z-index: auto;
+        background-color: transparent;
+        border: 0;
+        box-shadow: none;
+      }
+      @media (hover: hover) {
+        &:hover {
+          background-color: color-mix(in lab, var(--text) 8%, transparent);
+        }
+      }
+    }
+  }
+</style>

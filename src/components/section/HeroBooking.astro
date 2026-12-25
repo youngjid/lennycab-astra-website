@@ -1,0 +1,147 @@
+---
+/* Hero section with a photo background, Google rating badge, headline,
+   call CTA and the booking bar pinned to its bottom. */
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Img from "@/components/media/Img.astro";
+import Icon from "@/components/media/Icon.astro";
+import Button from "@/components/Button.astro";
+import BookingBar from "@/components/content/BookingBar.astro";
+import { mergeStyle } from "@/utils/style.ts";
+import hero from "@/assets/images/hero-car.webp";
+import google from "@/assets/icons/google.svg";
+import phone from "@/assets/icons/phone.svg";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> &
+  HTMLAttributes<"section">;
+
+const {
+  render = true,
+  theme = "dark",
+  paddingTop = "navoverlap",
+  paddingBottom = "small",
+  class: className,
+  style,
+  ...rest
+} = Astro.props;
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  containerClass="hero-booking_layout"
+  class={className}
+  style={mergeStyle("min-height: 100svh;", style)}
+  {...rest}
+>
+  <Fragment slot="background">
+    <Img
+      src={hero}
+      alt=""
+      fill
+      position="70% 30%"
+      loading="eager"
+      fetchPriority="high"
+    />
+    <div class="hero-booking_noise" aria-hidden="true"></div>
+    <div class="hero-booking_glows" aria-hidden="true"></div>
+  </Fragment>
+
+  <ContentWrapper variant="stack" centered>
+    <p class="hero-booking_badge theme-invert text-style-small">
+      <Icon src={google} variant="small" />
+      <span>4.8 Ratings on Google Reviews</span>
+    </p>
+    <Heading tag="h1" variant="h1" class="heading-accent">
+      Move through Kenya
+      <br />
+      with <strong>Confidence.</strong>
+    </Heading>
+    <Paragraph variant="large" maxWidth={48}>
+      Punctual airport transfers, executive city rides, and upcountry charters
+      with vetted professional drivers.
+    </Paragraph>
+    <ButtonWrapper>
+      <Button href="tel:+254705685311">
+        <Icon src={phone} variant="small" />
+        Call: +254 705 685 311
+      </Button>
+    </ButtonWrapper>
+  </ContentWrapper>
+
+  <BookingBar />
+</Section>
+
+<style is:global>
+  @layer components {
+    .hero-booking_layout {
+      flex-grow: 1;
+      & > .booking-bar_wrap {
+        margin-top: auto;
+      }
+    }
+
+    .hero-booking_noise {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+      background-size: 10rem 10rem;
+      background-repeat: repeat;
+    }
+
+    .hero-booking_glows {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to bottom,
+          color-mix(in lab, var(--background) 35%, transparent),
+          transparent 25%
+        ),
+        radial-gradient(
+          ellipse 40% 25% at 15% 85%,
+          color-mix(in lab, var(--heading-accent) 55%, transparent),
+          transparent 70%
+        ),
+        radial-gradient(
+          ellipse 50% 25% at 50% 97%,
+          color-mix(in lab, var(--heading-accent) 60%, transparent),
+          transparent 75%
+        ),
+        radial-gradient(
+          ellipse 35% 25% at 92% 82%,
+          color-mix(in lab, var(--heading-accent) 50%, transparent),
+          transparent 70%
+        ),
+        linear-gradient(
+          to bottom,
+          transparent 52%,
+          color-mix(in lab, var(--heading-accent) 70%, transparent) 75%,
+          color-mix(in lab, var(--heading-accent) 85%, transparent) 88%,
+          var(--heading-accent) 100%
+        );
+    }
+
+    .hero-booking_badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      background-color: color-mix(in lab, var(--background) 90%, transparent);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-round);
+      color: var(--text);
+      backdrop-filter: blur(0.5rem);
+    }
+  }
+</style>

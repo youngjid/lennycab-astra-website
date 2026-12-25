@@ -6,7 +6,9 @@
       "text": "Button Text"
     },
     "src/components/global/NavLink.astro": {
-      "props": {},
+      "props": {
+        "href": "/"
+      },
       "text": "Text"
     },
     "src/components/interactive/Slider.astro": {
@@ -621,6 +623,57 @@
           "richText": true
         }
       }
+    },
+    "src/components/section/HeroBooking.astro": {
+      "props": {}
+    },
+    "src/components/section/CtaBooking.astro": {
+      "props": {}
+    },
+    "src/components/content/BookingBar.astro": {
+      "props": {}
+    },
+    "src/components/content/TrustedLogos.astro": {
+      "props": {}
+    },
+    "src/components/global/Footer.astro": {
+      "props": {}
+    },
+    "src/components/section/AboutMain.astro": {
+      "props": {}
+    },
+    "src/components/section/ServicesStack.astro": {
+      "props": {}
+    },
+    "src/components/content/ServiceCard.astro": {
+      "props": {
+        "index": "01",
+        "category": "Airport rides",
+        "heading": "Airport Transfer",
+        "text": "Start or finish your trip with a private ride between the airport and your destination.",
+        "href": "/services/airport-transfer",
+        "imageAlt": "A LennyCab chauffeur waiting beside a car at the airport"
+      },
+      "assets": {
+        "image": {
+          "file": "src/assets/images/service-airport.jpg"
+        }
+      }
+    },
+    "src/components/global/Nav.astro": {
+      "props": {}
+    },
+    "src/components/global/SkipLink.astro": {
+      "props": {}
+    },
+    "src/components/media/Overlay.astro": {
+      "props": {}
+    },
+    "src/components/utility/BaseHead.astro": {
+      "props": {}
+    },
+    "src/components/utility/FormattedDate.astro": {
+      "props": {}
     }
   }
 }

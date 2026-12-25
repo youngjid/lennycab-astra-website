@@ -1,0 +1,190 @@
+---
+/* Services section: an auto-width intro row above a stack of full-width
+   cover cards, one per service. Follows the Section props so it can switch
+   theme. */
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ServiceCard from "@/components/content/ServiceCard.astro";
+import airportImg from "@/assets/images/service-airport.jpg";
+import corporateImg from "@/assets/images/service-corporate.jpg";
+import toursImg from "@/assets/images/service-tours.jpg";
+import schoolImg from "@/assets/images/service-school.jpg";
+import groupImg from "@/assets/images/service-group.jpg";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> &
+  HTMLAttributes<"section">;
+
+const {
+  render = true,
+  theme = "light",
+  paddingTop = "medium",
+  paddingBottom = "medium",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const services = [
+  {
+    index: "01",
+    category: "Airport rides",
+    heading: "Airport Transfer",
+    text: "Start or finish your trip with a private ride between the airport and your destination.",
+    href: "/services/airport-transfer",
+    image: airportImg,
+    imageAlt: "A LennyCab chauffeur waiting beside a car at the airport",
+  },
+  {
+    index: "02",
+    category: "Business travel",
+    heading: "Corporate Transport",
+    text: "Arrange rides for meetings, visiting clients, and everyday business travel.",
+    href: "/services/corporate-transport",
+    image: corporateImg,
+    imageAlt: "A business traveller working from the back seat of a LennyCab",
+  },
+  {
+    index: "03",
+    category: "Private trips",
+    heading: "Tours & Excursions",
+    text: "Explore Kenya at your own pace, from day trips to upcountry excursions.",
+    href: "/services/tours-excursions",
+    image: toursImg,
+    imageAlt: "A guest watching wildlife through binoculars on a LennyCab tour",
+  },
+  {
+    index: "04",
+    category: "School runs",
+    heading: "School Pickup/Dropoffs",
+    text: "Arrange regular rides to and from school around your family's schedule.",
+    href: "/services/school-runs",
+    image: schoolImg,
+    imageAlt: "A child stepping out of a LennyCab car for the school run",
+  },
+  {
+    index: "05",
+    category: "Group travel",
+    heading: "Group Event/Shuttle Hire",
+    text: "Keep your group together with shuttle hire for conferences, weddings, and other events.",
+    href: "/services/group-shuttle",
+    image: groupImg,
+    imageAlt: "Guests boarding a LennyCab shuttle outside a conference centre",
+  },
+];
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="6"
+  class={className}
+  {...rest}
+>
+  <div class="services-intro">
+    <Eyebrow class="heading-accent text-transform-uppercase">
+      <strong>Services</strong>
+    </Eyebrow>
+    <ContentWrapper variant="auto-width">
+      <Heading tag="h2" variant="h3" maxWidth={17} class="heading-accent">
+        The right ride.
+        <br />
+        <strong>For every journey.</strong>
+      </Heading>
+      <Paragraph slot="column2" maxWidth={32}>
+        From airport arrivals to the school run, find the right ride for your
+        plans in Kenya.
+      </Paragraph>
+    </ContentWrapper>
+  </div>
+
+  <div class="services-stack_wrap">
+    <div
+      class="services-stack_list"
+      style={`--_stack-count: ${services.length}`}
+    >
+      {services.map((service, index) => (
+        <div class="services-stack_item" style={`--_stack-index: ${index + 1}`}>
+          <ServiceCard
+            class="services-stack_card"
+            index={service.index}
+            category={service.category}
+            heading={service.heading}
+            text={service.text}
+            href={service.href}
+            image={service.image}
+            imageAlt={service.imageAlt}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .services-intro {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: var(--space-3);
+    }
+
+    .services-stack_wrap {
+      width: 100%;
+    }
+
+    .services-stack_list {
+      --_stack-offset: 0.75rem;
+      --_stack-shrink: 0.05;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      view-timeline-name: --services-stack;
+
+      & > * + * {
+        margin-top: calc(var(--space-4) * -1);
+      }
+    }
+
+    .services-stack_item {
+      position: sticky;
+      top: var(--nav-height);
+      padding-top: calc((var(--_stack-index) - 1) * var(--_stack-offset));
+    }
+
+    .services-stack_card {
+      transform-origin: 50% 0%;
+    }
+
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .services-stack_card {
+          --_start-range: calc(
+            (var(--_stack-index) - 1) / var(--_stack-count) * 100%
+          );
+          --_end-range: calc(var(--_stack-index) / var(--_stack-count) * 100%);
+          animation: services-stack-scale linear forwards;
+          animation-timeline: --services-stack;
+          animation-range: exit-crossing var(--_start-range) exit-crossing
+            var(--_end-range);
+        }
+      }
+    }
+
+    @keyframes services-stack-scale {
+      to {
+        scale: calc(
+          1 - var(--_stack-shrink) * (var(--_stack-count) - var(--_stack-index))
+        );
+      }
+    }
+  }
+</style>

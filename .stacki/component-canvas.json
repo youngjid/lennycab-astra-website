@@ -10,6 +10,27 @@
         "emphasis"
       ]
     },
+    "src/components/content/BookingBar.astro": {
+      "frames": {
+        "": {
+          "width": 1200
+        }
+      }
+    },
+    "src/components/content/ServiceCard.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
+    "src/components/content/TrustedLogos.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
     "src/components/form/Choice.astro": {
       "split": [
         "variant",
@@ -23,6 +44,34 @@
       ]
     },
     "src/components/form/Select.astro": {
+      "frames": {
+        "": {
+          "width": 500
+        }
+      }
+    },
+    "src/components/global/Footer.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
+    "src/components/global/Nav.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
+    "src/components/global/NavLink.astro": {
+      "frames": {
+        "": {
+          "width": 500
+        }
+      }
+    },
+    "src/components/global/SkipLink.astro": {
       "frames": {
         "": {
           "width": 500
@@ -68,10 +117,56 @@
     "src/components/media/Img.astro": {
       "split": []
     },
+    "src/components/media/Overlay.astro": {
+      "frames": {
+        "": {
+          "width": 800,
+          "height": 450
+        }
+      }
+    },
+    "src/components/section/CtaBooking.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
+    "src/components/section/HeroBooking.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
+    "src/components/section/AboutMain.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
+    "src/components/section/ServicesStack.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
     "src/components/typography/Paragraph.astro": {
       "frames": {
         "": {
           "width": 1600
+        }
+      }
+    },
+    "src/components/utility/BaseHead.astro": {
+      "split": []
+    },
+    "src/components/utility/FormattedDate.astro": {
+      "frames": {
+        "": {
+          "width": 500
         }
       }
     },

@@ -1,21 +1,41 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/media/Icon.astro";
 import NavLink from "@/components/global/NavLink.astro";
-import logo from "@/assets/logo/logo.svg";
+import Button from "@/components/Button.astro";
+import logo from "@/assets/logo/lennycab.svg";
+import user from "@/assets/icons/user.svg";
+import chevron from "@/assets/icons/arrow-down.svg";
 import { SITE_NAME } from "@/consts.ts";
 
-interface Props {
+interface Props extends HTMLAttributes<"header"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Fix the nav over the page. */
   navOverlap?: boolean;
+  /** Remove the bar's background so it floats over the hero. */
+  transparent?: boolean;
 }
 
-const { render = true, navOverlap = false } = Astro.props;
+const {
+  render = true,
+  navOverlap = false,
+  transparent = false,
+  class: className,
+  ...rest
+} = Astro.props;
 ---
 
 {render && (
-  <header class:list={["nav_wrap", navOverlap && "nav-overlap"]}>
+  <header
+    class:list={[
+      "nav_wrap",
+      navOverlap && "nav-overlap",
+      transparent && "nav_transparent",
+      className,
+    ]}
+    {...rest}
+  >
     <div class="nav_inner">
       <a class="nav_logo" href="/" aria-label={SITE_NAME}>
         <Icon src={logo} variant="full-width" />
@@ -32,9 +52,33 @@ const { render = true, navOverlap = false } = Astro.props;
       <nav class="nav_menu" id="nav-menu" aria-label="Main">
         <div class="nav_menu_inner">
           <ul class="nav_links">
-            <NavLink href="/">Home</NavLink>
-            <NavLink href="/example-components">Example Components</NavLink>
+            <NavLink href="/airport-transfers">Airport Transfers</NavLink>
+            <NavLink href="/corporate">Corporate</NavLink>
+            <NavLink href="/safaris">Safaris</NavLink>
+            <NavLink href="/about">About us</NavLink>
+            <NavLink href="/contact">Contact</NavLink>
           </ul>
+          <div class="nav_actions">
+            <div class="nav_user">
+              <button
+                class="nav_user_toggle"
+                type="button"
+                aria-label="Account"
+                aria-expanded="false"
+                aria-controls="nav-user-menu"
+              >
+                <Icon src={user} variant="medium" />
+                <Icon src={chevron} variant="small" />
+              </button>
+              <div class="nav_user_menu" id="nav-user-menu">
+                <Button href="/login" emphasis="secondary">
+                  Login
+                </Button>
+                <Button href="/sign-up">Sign up</Button>
+              </div>
+            </div>
+            <Button href="tel:+254705685311">Call to Book</Button>
+          </div>
         </div>
       </nav>
     </div>
@@ -42,20 +86,22 @@ const { render = true, navOverlap = false } = Astro.props;
 )}
 
 {/* No-JS fallback */}
-<noscript>
-  <style>
-    .nav_toggle {
-      display: none;
-    }
-    .nav_menu {
-      grid-template-rows: 1fr;
-      visibility: visible;
-    }
-    .nav_menu_inner {
-      opacity: 1;
-    }
-  </style>
-</noscript>
+{render && (
+  <noscript>
+    <style>
+      .nav_toggle {
+        display: none;
+      }
+      .nav_menu {
+        grid-template-rows: 1fr;
+        visibility: visible;
+      }
+      .nav_menu_inner {
+        opacity: 1;
+      }
+    </style>
+  </noscript>
+)}
 
 <script>
   const nav = document.querySelector<HTMLElement>(".nav_wrap");
@@ -98,6 +144,48 @@ const { render = true, navOverlap = false } = Astro.props;
       .addEventListener("change", (event) => {
         if (event.matches) setOpen(false);
       });
+
+    const onScroll = () => {
+      nav.classList.toggle("scrolled", window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  const user = nav?.querySelector<HTMLElement>(".nav_user");
+  const userToggle = user?.querySelector<HTMLButtonElement>(".nav_user_toggle");
+
+  if (user && userToggle) {
+    const setUserOpen = (open: boolean) => {
+      user.classList.toggle("open", open);
+      userToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    userToggle.addEventListener("click", () => {
+      setUserOpen(userToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    user.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setUserOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && user.classList.contains("open")) {
+        setUserOpen(false);
+        userToggle.focus();
+      }
+    });
+
+    user.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && !user.contains(next)) setUserOpen(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!user.classList.contains("open") || !(target instanceof Node)) return;
+      if (!user.contains(target)) setUserOpen(false);
+    });
   }
 </script>
 
@@ -113,10 +201,30 @@ const { render = true, navOverlap = false } = Astro.props;
       background-color: var(--background);
       color: var(--text);
       border-bottom: var(--border-width) solid var(--border);
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease),
+        backdrop-filter var(--hover-duration) var(--hover-ease);
 
       &.nav-overlap {
         position: fixed;
         inset-inline: 0;
+      }
+
+      &.nav_transparent {
+        background-color: transparent;
+        border-bottom-color: transparent;
+
+        &.scrolled {
+          background-color: color-mix(
+            in lab,
+            var(--background) 60%,
+            transparent
+          );
+          border-bottom-color: var(--border);
+          -webkit-backdrop-filter: blur(1rem) saturate(140%);
+          backdrop-filter: blur(1rem) saturate(140%);
+        }
       }
     }
 
@@ -241,6 +349,77 @@ const { render = true, navOverlap = false } = Astro.props;
       }
     }
 
+    .nav_actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0 var(--site-margin) var(--space-4);
+    }
+
+    .nav_user {
+      position: relative;
+      display: flex;
+    }
+
+    .nav_user_toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      height: 3.125rem;
+      padding: 0 var(--space-2);
+      color: var(--text);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-small);
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          background-color: color-mix(in lab, var(--text) 8%, transparent);
+        }
+      }
+    }
+
+    .nav_user_menu {
+      position: absolute;
+      top: calc(100% + var(--space-1));
+      inset-inline: 0 auto;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 12rem;
+      padding: var(--space-3);
+      background-color: var(--background);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-small);
+      box-shadow: 0 var(--space-2) var(--space-6)
+        color-mix(in lab, var(--dark-900) 35%, transparent);
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 -0.25rem;
+      transition:
+        opacity var(--hover-duration) var(--hover-ease),
+        translate var(--hover-duration) var(--hover-ease),
+        visibility var(--hover-duration) var(--hover-ease);
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: 100%;
+        height: var(--space-1);
+      }
+    }
+
+    .nav_user:hover .nav_user_menu,
+    .nav_user:focus-within .nav_user_menu,
+    .nav_user.open .nav_user_menu {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+    }
+
     .nav_link {
       display: block;
       padding-block: var(--space-3);
@@ -260,24 +439,27 @@ const { render = true, navOverlap = false } = Astro.props;
     }
 
     @media (width >= 48rem) {
+      .nav_inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+      }
+
       .nav_toggle {
         display: none;
       }
 
       .nav_menu {
-        position: static;
-        display: block;
+        display: contents;
         visibility: visible;
-        background-color: transparent;
-        border-bottom: 0;
       }
 
       .nav_menu_inner {
-        overflow: visible;
-        opacity: 1;
+        display: contents;
       }
 
       .nav_links {
+        grid-column: 2;
+        justify-self: center;
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
@@ -287,6 +469,16 @@ const { render = true, navOverlap = false } = Astro.props;
         & > li + li {
           border-top: 0;
         }
+      }
+
+      .nav_actions {
+        grid-column: 3;
+        justify-self: end;
+        padding: 0;
+      }
+
+      .nav_user_menu {
+        inset-inline: auto 0;
       }
 
       .nav_link {
