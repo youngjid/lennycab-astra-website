@@ -106,17 +106,23 @@ const services = [
   </div>
 
   <div class="services-stack_wrap">
-    <div class="services-stack_list">
-      {services.map((service) => (
-        <ServiceCard
-          index={service.index}
-          category={service.category}
-          heading={service.heading}
-          text={service.text}
-          href={service.href}
-          image={service.image}
-          imageAlt={service.imageAlt}
-        />
+    <div
+      class="services-stack_list"
+      style={`--_stack-count: ${services.length}`}
+    >
+      {services.map((service, index) => (
+        <div class="services-stack_item" style={`--_stack-index: ${index + 1}`}>
+          <ServiceCard
+            class="services-stack_card"
+            index={service.index}
+            category={service.category}
+            heading={service.heading}
+            text={service.text}
+            href={service.href}
+            image={service.image}
+            imageAlt={service.imageAlt}
+          />
+        </div>
       ))}
     </div>
   </div>
@@ -136,13 +142,48 @@ const services = [
     }
 
     .services-stack_list {
+      --_stack-offset: 0.75rem;
+      --_stack-shrink: 0.05;
       display: flex;
       flex-direction: column;
       width: 100%;
+      view-timeline-name: --services-stack;
 
-      /* Cards overlap by 24px, as in the design */
       & > * + * {
         margin-top: calc(var(--space-4) * -1);
+      }
+    }
+
+    .services-stack_item {
+      position: sticky;
+      top: var(--nav-height);
+      padding-top: calc((var(--_stack-index) - 1) * var(--_stack-offset));
+    }
+
+    .services-stack_card {
+      transform-origin: 50% 0%;
+    }
+
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .services-stack_card {
+          --_start-range: calc(
+            (var(--_stack-index) - 1) / var(--_stack-count) * 100%
+          );
+          --_end-range: calc(var(--_stack-index) / var(--_stack-count) * 100%);
+          animation: services-stack-scale linear forwards;
+          animation-timeline: --services-stack;
+          animation-range: exit-crossing var(--_start-range) exit-crossing
+            var(--_end-range);
+        }
+      }
+    }
+
+    @keyframes services-stack-scale {
+      to {
+        scale: calc(
+          1 - var(--_stack-shrink) * (var(--_stack-count) - var(--_stack-index))
+        );
       }
     }
   }
