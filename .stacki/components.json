@@ -645,6 +645,9 @@
     "src/components/section/ServicesStack.astro": {
       "props": {}
     },
+    "src/components/section/WhyChooseUs.astro": {
+      "props": {}
+    },
     "src/components/content/ServiceCard.astro": {
       "props": {
         "index": "01",
@@ -657,6 +660,17 @@
       "assets": {
         "image": {
           "file": "src/assets/images/service-airport.jpg"
+        }
+      }
+    },
+    "src/components/content/WhyChooseCard.astro": {
+      "props": {
+        "heading": "Safe Rides",
+        "text": "Rigorous safety standards and secure, vetted journeys."
+      },
+      "assets": {
+        "icon": {
+          "file": "src/assets/images/why/shield-seatbelt.png"
         }
       }
     },

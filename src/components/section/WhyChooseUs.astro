@@ -1,0 +1,136 @@
+---
+/* Why Choose Us section: an intro row above a five-card bento grid of
+   highlights, each with a 3D icon. Follows the Section props so it can
+   switch theme. */
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import WhyChooseCard from "@/components/content/WhyChooseCard.astro";
+import shieldIcon from "@/assets/images/why/shield-seatbelt.png";
+import kenyaIcon from "@/assets/images/why/kenya.png";
+import chauffeurIcon from "@/assets/images/why/professional-chauffeur.png";
+import punctualIcon from "@/assets/images/why/punctual.png";
+import calendarIcon from "@/assets/images/why/24-7.png";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> &
+  HTMLAttributes<"section">;
+
+const {
+  render = true,
+  theme = "light",
+  paddingTop = "small",
+  paddingBottom = "medium",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const features = [
+  {
+    heading: "Safe Rides",
+    text: "Rigorous safety standards and secure, vetted journeys.",
+    icon: shieldIcon,
+  },
+  {
+    heading: "Available Nationwide",
+    text: "Covering cities and airports across the entire country.",
+    icon: kenyaIcon,
+  },
+  {
+    heading: "Professional Drivers",
+    text: "Licensed, polite, and uniformed personal chauffeurs.",
+    icon: chauffeurIcon,
+  },
+  {
+    heading: "Always on Time",
+    text: "Punctual arrivals, real-time tracking, and guaranteed schedule.",
+    icon: punctualIcon,
+  },
+  {
+    heading: "Available 24/7",
+    text: "Around-the-clock booking, support, and dispatch anytime.",
+    icon: calendarIcon,
+  },
+];
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="6"
+  class={className}
+  {...rest}
+>
+  <div class="why-choose_intro">
+    <Eyebrow class="heading-accent text-transform-uppercase">
+      <strong>Why LennyCab</strong>
+    </Eyebrow>
+    <ContentWrapper variant="auto-width">
+      <Heading tag="h2" variant="h3" maxWidth={26} class="heading-accent">
+        Why thousands choose to ride with
+        <br />
+        <strong>LennyCab.</strong>
+      </Heading>
+      <Paragraph slot="column2" maxWidth={32}>
+        Every part of our service is engineered to remove friction, protect you
+        and give you back your time.
+      </Paragraph>
+    </ContentWrapper>
+  </div>
+
+  <ul class="why-choose_grid">
+    {features.map((feature) => (
+      <li class="why-choose_item">
+        <WhyChooseCard
+          heading={feature.heading}
+          text={feature.text}
+          icon={feature.icon}
+        />
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style is:global>
+  @layer components {
+    .why-choose_intro {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: var(--space-3);
+    }
+
+    .why-choose_grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-4);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .why-choose_item {
+      display: flex;
+      grid-column: span 12;
+      @media (width >= 48rem) {
+        grid-column: span 4;
+
+        &:first-child {
+          grid-column: span 5;
+        }
+
+        &:nth-child(2) {
+          grid-column: span 7;
+        }
+      }
+    }
+  }
+</style>

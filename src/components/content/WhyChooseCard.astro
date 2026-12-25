@@ -1,0 +1,144 @@
+---
+/* Bento feature card: heading and description above a 3D icon resting on a
+   soft blue glow. Always light so it reads on any surrounding section. */
+import type { HTMLAttributes } from "astro/types";
+import Img from "@/components/media/Img.astro";
+
+type Props = HTMLAttributes<"article"> & {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Feature title. */
+  heading: string;
+  /** Short description. */
+  text: string;
+  /** 3D icon shown below the text. */
+  icon: ImageMetadata;
+};
+
+const {
+  render = true,
+  heading,
+  text,
+  icon,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && heading && text && icon && (
+  <article
+    class:list={["why-choose-card_wrap theme-light", className]}
+    {...rest}
+  >
+    <div class="why-choose-card_body">
+      <h3 class="why-choose-card_title text-style-h5">{heading}</h3>
+      <p class="why-choose-card_text text-style-main">{text}</p>
+    </div>
+    <div class="why-choose-card_visual">
+      <span class="why-choose-card_glow" aria-hidden="true" />
+      <Img
+        src={icon}
+        alt=""
+        width={640}
+        height={640}
+        transparent
+        loading="lazy"
+      />
+    </div>
+  </article>
+)}
+
+<style is:global>
+  @layer components {
+    .why-choose-card_wrap {
+      --_padding: clamp(var(--space-5), 2.4vw, var(--space-6));
+      --_icon-size: clamp(9.5rem, 14.5vw, 14rem);
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      width: 100%;
+      height: 100%;
+      min-height: clamp(23rem, 31vw, 28rem);
+      padding: var(--_padding);
+      overflow: clip;
+      background-color: var(--background);
+      border: var(--border-width) solid
+        color-mix(in lab, var(--text) 8%, transparent);
+      border-radius: calc(var(--radius-main) * 1.25);
+      box-shadow:
+        0 0.125rem 0.25rem color-mix(in lab, var(--text) 4%, transparent),
+        0 1.25rem 2.5rem color-mix(in lab, var(--text) 6%, transparent);
+      @media (width < 48rem) {
+        --_icon-size: clamp(10rem, 36vw, 12rem);
+        min-height: 20rem;
+      }
+    }
+
+    .why-choose-card_body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      max-width: 26rem;
+    }
+
+    .why-choose-card_title {
+      margin: 0;
+      font-weight: var(--primary-semibold);
+      color: var(--text);
+    }
+
+    .why-choose-card_text {
+      margin: 0;
+      color: var(--text-2);
+    }
+
+    .why-choose-card_visual {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      width: 100%;
+      min-height: var(--_icon-size);
+      margin-top: auto;
+
+      & img {
+        position: relative;
+        z-index: 1;
+        width: auto;
+        height: var(--_icon-size);
+        max-width: 100%;
+        object-fit: contain;
+        filter: drop-shadow(
+          0 1.125rem 1.25rem color-mix(in lab, var(--text) 16%, transparent)
+        );
+      }
+    }
+
+    .why-choose-card_glow {
+      position: absolute;
+      right: calc(var(--_icon-size) / 2);
+      bottom: calc(var(--_icon-size) / 2);
+      width: min(135%, 24rem);
+      aspect-ratio: 1 / 0.9;
+      border-radius: var(--radius-round);
+      background:
+        radial-gradient(
+          ellipse at 62% 56%,
+          color-mix(in lab, var(--heading-accent) 30%, transparent),
+          transparent 62%
+        ),
+        radial-gradient(
+          ellipse at 38% 44%,
+          color-mix(in lab, var(--heading-accent) 18%, transparent),
+          transparent 68%
+        );
+      filter: blur(1.5rem);
+      transform: translate(50%, 50%);
+      pointer-events: none;
+    }
+  }
+</style>
