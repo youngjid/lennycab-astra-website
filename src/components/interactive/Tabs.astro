@@ -1,6 +1,5 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import Button from "@/components/Button.astro";
 import { slotContent } from "@/utils/slots.ts";
 
 type Props = HTMLAttributes<"div"> & {
@@ -53,44 +52,13 @@ const panels = await slotContent(Astro.slots);
     <div class="tabs_panels">
       <Fragment set:html={panels} />
     </div>
-
-    {auto && (
-      <div class="tabs_controls">
-        <div class="tabs_steps">
-          <Button
-            variant="arrow"
-            emphasis="secondary"
-            direction="back"
-            label="Previous tab"
-            element="button"
-            data-step="-1"
-          />
-          <Button
-            variant="arrow"
-            emphasis="secondary"
-            label="Next tab"
-            element="button"
-            data-step="1"
-          />
-        </div>
-        <Button
-          variant="play"
-          emphasis="secondary"
-          label="Pause automatic rotation"
-          pressed
-          element="button"
-          data-toggle
-        />
-      </div>
-    )}
   </div>
 )}
 
 {}
 <noscript>
   <style>
-    .tabs_bar,
-    .tabs_controls {
+    .tabs_bar {
       display: none;
     }
     .tabs_wrap {
@@ -121,7 +89,6 @@ const panels = await slotContent(Astro.slots);
 
     const uid = Math.random().toString(36).slice(2, 8);
     const auto = tabs.classList.contains("auto");
-    const toggle = tabs.querySelector<HTMLButtonElement>("[data-toggle]");
     const bar = tabs.querySelector<HTMLElement>(".tabs_links");
 
     const keepInView = (link: HTMLElement) => {
@@ -214,22 +181,9 @@ const panels = await slotContent(Astro.slots);
       });
     });
 
-    for (const step of tabs.querySelectorAll<HTMLButtonElement>(
-      "[data-step]",
-    )) {
-      step.addEventListener("click", () =>
-        show(current + Number(step.dataset.step)),
-      );
-    }
-
     const setPaused = (value: boolean) => {
       paused = value;
       tabs.classList.toggle("is-paused", value);
-      toggle?.setAttribute("aria-pressed", String(!value));
-      toggle?.setAttribute(
-        "aria-label",
-        value ? "Start automatic rotation" : "Pause automatic rotation",
-      );
       restart();
     };
 
@@ -242,11 +196,6 @@ const panels = await slotContent(Astro.slots);
     if (wanted !== -1) tabs.scrollIntoView({ block: "nearest" });
 
     if (!auto) continue;
-
-    toggle?.addEventListener("click", () => {
-      holds.asked = false;
-      setPaused(!paused);
-    });
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const holds = {
@@ -336,16 +285,88 @@ const panels = await slotContent(Astro.slots);
         }
       }
       .tabs_wrap.side & {
+        position: relative;
+        isolation: isolate;
         flex: none;
         min-width: 0;
         padding: var(--space-3) var(--space-5);
-        border: var(--border-width) solid var(--border);
-        border-radius: var(--radius-round);
+        overflow: hidden;
+        background-color: color-mix(
+          in lab,
+          var(--heading-accent) 5%,
+          var(--background)
+        );
+        border: var(--border-width) solid
+          color-mix(in lab, var(--heading-accent) 12%, var(--border));
+        border-radius: var(--radius-main);
         text-align: start;
-        &.is-active {
-          background-color: var(--text);
-          color: var(--background);
+        transition:
+          color var(--hover-duration) var(--hover-ease),
+          background-color var(--hover-duration) var(--hover-ease),
+          border-color var(--hover-duration) var(--hover-ease);
+
+        &::before {
+          content: "";
+          position: absolute;
+          inset-block: 0;
+          inset-inline-start: 0;
+          z-index: -1;
+          width: 0%;
+          height: 100%;
+          background-color: color-mix(
+            in lab,
+            var(--heading-accent) 24%,
+            transparent
+          );
+          pointer-events: none;
         }
+
+        &.is-active {
+          background-color: color-mix(
+            in lab,
+            var(--background),
+            var(--light-100) 10%
+          );
+          border-color: color-mix(
+            in lab,
+            var(--heading-accent) 36%,
+            transparent
+          );
+          color: var(--text);
+          box-shadow: 0 0.125rem 0.5rem
+            color-mix(in lab, var(--heading-accent) 12%, transparent);
+        }
+
+        @media (hover: hover) {
+          &:not(.is-active):hover {
+            background-color: color-mix(
+              in lab,
+              var(--heading-accent) 10%,
+              var(--background)
+            );
+            border-color: color-mix(
+              in lab,
+              var(--heading-accent) 26%,
+              transparent
+            );
+          }
+        }
+      }
+    }
+
+    /* Side tabs fill with a background tint across the active button as the
+       next slide approaches, the same way the horizontal tabs draw a line. */
+    .tabs_wrap.auto.side.running:not(.is-paused)
+      .tabs_link.is-active::before {
+      animation: tabs-progress-fill var(--_interval) linear forwards;
+    }
+
+    @keyframes tabs-progress-fill {
+      from {
+        width: 0%;
+      }
+      to {
+        width: 100%;
       }
     }
 
@@ -447,18 +468,6 @@ const panels = await slotContent(Astro.slots);
         translate: calc(var(--_dir) * -100%) 0;
         opacity: 0;
       }
-    }
-
-    .tabs_controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4);
-    }
-
-    .tabs_steps {
-      display: flex;
-      gap: var(--space-2);
     }
   }
 </style>

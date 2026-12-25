@@ -1,0 +1,181 @@
+---
+/* Fleet section: an intro row above an auto-playing side tabs showcase of
+   the vehicles, each with a thumbnail tab and a large illustrated panel. */
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Img from "@/components/media/Img.astro";
+import Tabs from "@/components/interactive/Tabs.astro";
+import TabLink from "@/components/interactive/TabLink.astro";
+import FleetCard from "@/components/content/FleetCard.astro";
+import fielderImg from "@/assets/images/fleet/fielder.png";
+import noahImg from "@/assets/images/fleet/noah.png";
+import tourVanImg from "@/assets/images/fleet/tour-van.png";
+import vanImg from "@/assets/images/fleet/van.png";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> &
+  HTMLAttributes<"section">;
+
+const {
+  render = true,
+  theme = "light",
+  paddingTop = "small",
+  paddingBottom = "medium",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const vehicles = [
+  {
+    label: "Fielder",
+    heading: "Toyota Fielder",
+    badge: "Everyday comfort",
+    seats: 5,
+    bags: 3,
+    image: fielderImg,
+    imageAlt: "White Toyota Fielder station wagon",
+  },
+  {
+    label: "Noah",
+    heading: "Toyota Noah",
+    badge: "Family favourite",
+    seats: 6,
+    bags: 5,
+    image: noahImg,
+    imageAlt: "White Toyota Noah people carrier",
+  },
+  {
+    label: "Tour Van",
+    heading: "4x4 Tour Van",
+    badge: "Safari ready",
+    seats: 7,
+    bags: 7,
+    image: tourVanImg,
+    imageAlt: "White 4x4 tour van fitted with a rooftop tent and safari gear",
+  },
+  {
+    label: "Van",
+    heading: "Nissan Van",
+    badge: "Group travel",
+    seats: 14,
+    bags: 10,
+    image: vanImg,
+    imageAlt: "White Nissan passenger van",
+  },
+];
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="6"
+  class={className}
+  {...rest}
+>
+  <div class="fleet-intro">
+    <Eyebrow class="heading-accent text-transform-uppercase">
+      <strong>Our fleet</strong>
+    </Eyebrow>
+    <ContentWrapper variant="auto-width">
+      <Heading tag="h2" variant="h3" maxWidth={19} class="heading-accent">
+        Room for everyone.
+        <br />
+        <strong>Space for everything.</strong>
+      </Heading>
+      <Paragraph slot="column2" maxWidth={34}>
+        Choose the vehicle that fits your group, your luggage and the road
+        ahead, from quick city runs to upcountry safaris.
+      </Paragraph>
+    </ContentWrapper>
+  </div>
+
+  <Tabs playback="auto" variant="side" id="fleet">
+    <Fragment slot="links">
+      {vehicles.map((vehicle) => (
+        <TabLink>
+          <span class="fleet-tab_wrap">
+            <span class="fleet-tab_thumb" aria-hidden="true">
+              <Img
+                src={vehicle.image}
+                alt=""
+                width={200}
+                height={Math.round(
+                  (200 * vehicle.image.height) / vehicle.image.width,
+                )}
+                transparent
+                loading="lazy"
+              />
+            </span>
+            <span class="fleet-tab_label">{vehicle.label}</span>
+          </span>
+        </TabLink>
+      ))}
+    </Fragment>
+    {vehicles.map((vehicle) => (
+      <FleetCard
+        heading={vehicle.heading}
+        badge={vehicle.badge}
+        image={vehicle.image}
+        imageAlt={vehicle.imageAlt}
+        seats={vehicle.seats}
+        bags={vehicle.bags}
+      />
+    ))}
+  </Tabs>
+</Section>
+
+<style is:global>
+  @layer components {
+    .fleet-intro {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: var(--space-3);
+    }
+
+    .fleet-tab_wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: inherit;
+    }
+
+    .fleet-tab_thumb {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 3.25rem;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background-image: linear-gradient(
+        145deg,
+        color-mix(in lab, var(--heading-accent) 12%, var(--background)),
+        var(--background) 70%
+      );
+      border: var(--border-width) solid
+        color-mix(in lab, var(--heading-accent) 18%, transparent);
+      border-radius: var(--radius-small);
+
+      & img {
+        width: 86%;
+        height: auto;
+        max-height: 78%;
+        object-fit: contain;
+      }
+    }
+
+    .fleet-tab_label {
+      color: inherit;
+      font-weight: var(--primary-semibold);
+      letter-spacing: -0.01em;
+    }
+  }
+</style>

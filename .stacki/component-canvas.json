@@ -24,6 +24,13 @@
         }
       }
     },
+    "src/components/content/FleetCard.astro": {
+      "frames": {
+        "": {
+          "width": 880
+        }
+      }
+    },
     "src/components/content/TrustedLogos.astro": {
       "frames": {
         "": {
@@ -161,6 +168,13 @@
       }
     },
     "src/components/section/WhyChooseUs.astro": {
+      "frames": {
+        "": {
+          "width": 1440
+        }
+      }
+    },
+    "src/components/section/Fleet.astro": {
       "frames": {
         "": {
           "width": 1440

@@ -648,6 +648,9 @@
     "src/components/section/WhyChooseUs.astro": {
       "props": {}
     },
+    "src/components/section/Fleet.astro": {
+      "props": {}
+    },
     "src/components/content/ServiceCard.astro": {
       "props": {
         "index": "01",
@@ -671,6 +674,20 @@
       "assets": {
         "icon": {
           "file": "src/assets/images/why/shield-seatbelt.png"
+        }
+      }
+    },
+    "src/components/content/FleetCard.astro": {
+      "props": {
+        "heading": "Toyota Noah",
+        "badge": "Family favourite",
+        "imageAlt": "White Toyota Noah people carrier",
+        "seats": 6,
+        "bags": 5
+      },
+      "assets": {
+        "image": {
+          "file": "src/assets/images/fleet/noah.png"
         }
       }
     },
