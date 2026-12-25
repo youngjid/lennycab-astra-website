@@ -1,0 +1,345 @@
+---
+/* How It Works section: a pinned, scroll-driven stage where three steps
+   fan out one after another as the visitor scrolls. Follows the Section
+   props so it can switch theme. */
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> &
+  HTMLAttributes<"section">;
+
+const {
+  render = true,
+  theme = "light",
+  paddingTop = "small",
+  paddingBottom = "small",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const steps = [
+  {
+    index: "1.",
+    heading: "Book Your Ride",
+    items: [
+      "Instant Ride Requests",
+      "Scheduled Pickups",
+      "Airport Transfers",
+      "Corporate Accounts",
+      "Transparent Fixed Fares",
+    ],
+  },
+  {
+    index: "2.",
+    heading: "Driver Pickup",
+    items: [
+      "Always On Time",
+      "Door-to-Door Pickup",
+      "Real-Time Arrival Alerts",
+      "Verified Local Drivers",
+      "Clean, Comfortable Cars",
+    ],
+  },
+  {
+    index: "3.",
+    heading: "Safe Arrival",
+    items: [
+      "Cashless & M-Pesa Pay",
+      "24/7 Trip Support",
+      "Instant Digital Receipts",
+    ],
+  },
+];
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="6"
+  class={className}
+  {...rest}
+>
+  <div class="how-it-works_wrap">
+    <div class="how-it-works_scroll" data-how-it-works>
+      <div class="how-it-works_sticky">
+        <header class="how-it-works_header">
+          <div class="how-it-works_intro">
+            <Eyebrow class="heading-accent text-transform-uppercase">
+              <strong>Lennycab Services</strong>
+            </Eyebrow>
+            <Heading tag="h2" variant="h3" maxWidth={20} class="heading-accent">
+              How It Works
+            </Heading>
+          </div>
+          <p class="how-it-works_description text-style-small">
+            From choosing your service to a safe arrival, booking a ride takes
+            just three simple steps.
+          </p>
+        </header>
+
+        <div class="how-it-works_stage">
+          {steps.map((step) => (
+            <article class="how-it-works_card" data-card>
+              <p class="how-it-works_number" aria-hidden="true">
+                {step.index}
+              </p>
+              <h3 class="how-it-works_title">{step.heading}</h3>
+              <ul class="how-it-works_list">
+                {step.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  const remToPx = (value: number) =>
+    value * parseFloat(getComputedStyle(document.documentElement).fontSize);
+
+  const getDimensions = () => {
+    const width = window.innerWidth;
+    if (width < remToPx(48)) {
+      return { w: remToPx(13.125), h: remToPx(19.375), gap: remToPx(4.25) };
+    }
+    if (width < remToPx(64)) {
+      return { w: remToPx(16.25), h: remToPx(23.4375), gap: remToPx(9.0625) };
+    }
+    return { w: remToPx(19.6875), h: remToPx(27.8125), gap: remToPx(12.8125) };
+  };
+
+  type CardStyle = {
+    w: number;
+    h: number;
+    x: number;
+    y: number;
+    rot: number;
+    opacity: number;
+    shadow: string;
+  };
+
+  const applyCard = (el: HTMLElement, style: CardStyle) => {
+    el.style.width = `${style.w}px`;
+    el.style.height = `${style.h}px`;
+    el.style.transform = `translate(-50%, -50%) translate(${style.x}px, ${style.y}px) rotate(${style.rot}deg)`;
+    el.style.opacity = String(style.opacity);
+    el.style.boxShadow = style.shadow;
+  };
+
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const spacer of document.querySelectorAll<HTMLElement>(
+    "[data-how-it-works]",
+  )) {
+    const cards = [
+      ...spacer.querySelectorAll<HTMLElement>("[data-card]"),
+    ];
+    if (cards.length !== 3) continue;
+
+    const update = () => {
+      const rect = spacer.getBoundingClientRect();
+      const scrollable = spacer.offsetHeight - window.innerHeight;
+      const progress =
+        scrollable > 0
+          ? Math.min(Math.max(-rect.top / scrollable, 0), 1)
+          : 1;
+
+      const d = getDimensions();
+      const reduced = motion.matches;
+
+      const show1 = reduced || progress >= 0.05;
+      const show2 = reduced || progress >= 0.36;
+      const show3 = reduced || progress >= 0.68;
+
+      applyCard(cards[0], {
+        w: d.w,
+        h: d.h,
+        x: -d.gap * 0.92,
+        y: show1 ? remToPx(-0.625) : remToPx(13.75),
+        rot: show1 ? -5.5 : -10,
+        opacity: show1 ? 1 : 0,
+        shadow: "0 1.25rem 2.8125rem rgb(0 0 0 / 0.08)",
+      });
+
+      applyCard(cards[1], {
+        w: d.w,
+        h: d.h,
+        x: -d.gap * 0.04,
+        y: show2 ? remToPx(-1.375) : remToPx(15),
+        rot: show2 ? 1 : 6,
+        opacity: show2 ? 1 : 0,
+        shadow: "0 1.375rem 3.125rem rgb(0 0 0 / 0.12)",
+      });
+
+      applyCard(cards[2], {
+        w: d.w,
+        h: d.h,
+        x: d.gap * 0.85,
+        y: show3 ? remToPx(0.75) : remToPx(16.25),
+        rot: show3 ? 6.5 : 12,
+        opacity: show3 ? 1 : 0,
+        shadow: "0 1.75rem 3.75rem rgb(0 0 0 / 0.22)",
+      });
+    };
+
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    motion.addEventListener("change", update);
+    update();
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .how-it-works_wrap {
+      width: 100%;
+    }
+
+    .how-it-works_scroll {
+      position: relative;
+      height: 260svh;
+    }
+
+    .how-it-works_sticky {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: 100svh;
+      padding-block: calc(var(--nav-height) + var(--space-5)) var(--space-5);
+      overflow: hidden;
+    }
+
+    .how-it-works_header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-4);
+      width: 100%;
+    }
+
+    .how-it-works_intro {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .how-it-works_description {
+      flex: none;
+      max-width: 28ch;
+      margin: 0;
+      color: var(--text-2);
+      line-height: var(--line-height-large);
+      text-align: end;
+
+      @media (width < 48rem) {
+        display: none;
+      }
+    }
+
+    .how-it-works_stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      margin-block: var(--space-2);
+    }
+
+    .how-it-works_card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-3);
+      width: 13.125rem;
+      height: 19.375rem;
+      padding: var(--space-4);
+      overflow: hidden;
+      border-radius: calc(var(--radius-main) * 1.375);
+      transform-origin: center center;
+      opacity: 0;
+      cursor: pointer;
+      user-select: none;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
+        box-shadow 0.65s ease;
+      will-change: transform, width, height, opacity;
+
+      &:nth-child(1) {
+        background-color: var(--light-100);
+        color: var(--dark-900);
+      }
+
+      &:nth-child(2) {
+        background-color: var(--brand-200);
+        color: var(--dark-900);
+      }
+
+      &:nth-child(3) {
+        background-color: var(--brand-500);
+        color: var(--brand-text);
+      }
+
+      @media (width >= 48rem) {
+        padding: var(--space-6);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          box-shadow: 0 1.75rem 3.75rem rgb(0 0 0 / 0.16);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    .how-it-works_number {
+      margin: 0;
+      font-size: clamp(2.8rem, 6vw, 4.75rem);
+      font-weight: var(--primary-bold);
+      line-height: var(--line-height-small);
+      letter-spacing: -0.04em;
+    }
+
+    .how-it-works_title {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+      font-weight: var(--primary-bold);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .how-it-works_list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: clamp(0.75rem, 1.1vw, 0.92rem);
+      font-weight: var(--primary-medium);
+      line-height: 1.48;
+      opacity: 0.85;
+    }
+  }
+</style>
