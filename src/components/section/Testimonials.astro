@@ -1,0 +1,553 @@
+---
+/* Testimonials section: rating badge beside an intro heading over an infinite
+   marquee of client reviews. Follows the Section props so it can switch theme. */
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> &
+  HTMLAttributes<"section">;
+
+const {
+  render = true,
+  theme = "light",
+  paddingTop = "small",
+  paddingBottom = "medium",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const starPath =
+  "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.287 3.958c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.958a1 1 0 00-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.958z";
+
+const reviews = [
+  {
+    quote:
+      "Booked an airport transfer from JKIA at short notice. The driver was waiting with a name board, the car was spotless, and the fare was exactly what was quoted.",
+    name: "Wanjiku M.",
+    location: "Nairobi, Kenya",
+    flag: "ke",
+    featured: false,
+  },
+  {
+    quote:
+      "Our three-day Maasai Mara trip was seamless from pickup to drop-off. Our guide knew every route and made sure we saw the Big Five.",
+    name: "James & Sarah T.",
+    location: "London, United Kingdom",
+    flag: "uk",
+    featured: true,
+  },
+  {
+    quote:
+      "Lennycab handles our monthly corporate transfers across Nairobi. Always punctual, always professional, and invoicing is effortless.",
+    name: "Brian O.",
+    location: "Nairobi, Kenya",
+    flag: "ke",
+    featured: false,
+  },
+  {
+    quote:
+      "Safe, comfortable van for our family of eight to Amboseli. Our driver Peter was patient with the kids and kept us on schedule all weekend.",
+    name: "Amina H.",
+    location: "Mombasa, Kenya",
+    flag: "ke",
+    featured: false,
+  },
+  {
+    quote:
+      "Used Lennycab for a week of meetings in Kisumu and Eldoret. Spotless cars, careful drivers, and M-Pesa payment made everything easy.",
+    name: "Michael R.",
+    location: "Austin, United States",
+    flag: "us",
+    featured: false,
+  },
+];
+
+const marqueeReviews = [...reviews, ...reviews];
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="8"
+  class={className}
+  {...rest}
+>
+  <div class="testimonials_wrap">
+    <div class="testimonials_header">
+      <div class="testimonials_intro">
+        <Eyebrow class="heading-accent text-transform-uppercase">
+          <strong>Testimonials</strong>
+        </Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h2"
+          maxWidth={18}
+          class="heading-accent margin-block-0"
+        >
+          You’re in <br />
+          <strong>great company</strong>
+        </Heading>
+      </div>
+
+      <div class="testimonials_rating">
+        <div class="testimonials_rating-row">
+          <svg
+            class="testimonials_wreath"
+            viewBox="0 0 48 96"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M40 88C20 74 10 50 18 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <ellipse cx="28" cy="78" rx="7" ry="3.2" transform="rotate(-38 28 78)" />
+            <ellipse cx="18" cy="67" rx="7.5" ry="3.2" transform="rotate(-55 18 67)" />
+            <ellipse cx="13" cy="53" rx="7.5" ry="3.2" transform="rotate(-70 13 53)" />
+            <ellipse cx="12" cy="39" rx="7" ry="3.2" transform="rotate(-82 12 39)" />
+            <ellipse cx="15" cy="25" rx="6.5" ry="3" transform="rotate(-95 15 25)" />
+            <ellipse cx="34" cy="70" rx="6.5" ry="3" transform="rotate(-15 34 70)" />
+            <ellipse cx="25" cy="57" rx="6.5" ry="3" transform="rotate(-30 25 57)" />
+            <ellipse cx="21" cy="43" rx="6.5" ry="3" transform="rotate(-45 21 43)" />
+            <ellipse cx="21" cy="30" rx="6" ry="2.8" transform="rotate(-58 21 30)" />
+            <ellipse cx="23" cy="18" rx="5.5" ry="2.5" transform="rotate(-70 23 18)" />
+          </svg>
+
+          <div class="testimonials_rating-center">
+            <span class="testimonials_score">4.8</span>
+            <div
+              class="testimonials_rating-stars"
+              role="img"
+              aria-label="Rated 4.8 out of 5 stars"
+            >
+              {[0, 1, 2, 3].map(() => (
+                <svg
+                  class="testimonials_star"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                >
+                  <path d={starPath} />
+                </svg>
+              ))}
+              <svg
+                class="testimonials_star"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id="testimonials-star-fill"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop
+                      offset="80%"
+                      style="stop-color: var(--rating-gold)"
+                    />
+                    <stop
+                      offset="80%"
+                      style="stop-color: var(--rating-gold-muted)"
+                    />
+                  </linearGradient>
+                </defs>
+                <path fill="url(#testimonials-star-fill)" d={starPath} />
+              </svg>
+            </div>
+            <span class="testimonials_count">820+ reviews</span>
+          </div>
+
+          <svg
+            class="testimonials_wreath testimonials_wreath-mirrored"
+            viewBox="0 0 48 96"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M40 88C20 74 10 50 18 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <ellipse cx="28" cy="78" rx="7" ry="3.2" transform="rotate(-38 28 78)" />
+            <ellipse cx="18" cy="67" rx="7.5" ry="3.2" transform="rotate(-55 18 67)" />
+            <ellipse cx="13" cy="53" rx="7.5" ry="3.2" transform="rotate(-70 13 53)" />
+            <ellipse cx="12" cy="39" rx="7" ry="3.2" transform="rotate(-82 12 39)" />
+            <ellipse cx="15" cy="25" rx="6.5" ry="3" transform="rotate(-95 15 25)" />
+            <ellipse cx="34" cy="70" rx="6.5" ry="3" transform="rotate(-15 34 70)" />
+            <ellipse cx="25" cy="57" rx="6.5" ry="3" transform="rotate(-30 25 57)" />
+            <ellipse cx="21" cy="43" rx="6.5" ry="3" transform="rotate(-45 21 43)" />
+            <ellipse cx="21" cy="30" rx="6" ry="2.8" transform="rotate(-58 21 30)" />
+            <ellipse cx="23" cy="18" rx="5.5" ry="2.5" transform="rotate(-70 23 18)" />
+          </svg>
+        </div>
+
+        <div class="testimonials_sources">
+          <a class="testimonials_source" href="/reviews">Google Reviews</a>
+          <span aria-hidden="true">·</span>
+          <a class="testimonials_source" href="/reviews">TripAdvisor</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonials_marquee">
+      <div class="testimonials_track">
+        {marqueeReviews.map((review, index) => (
+          <article
+            class:list={[
+              "testimonials_card",
+              review.featured && "featured",
+            ]}
+            aria-hidden={index >= reviews.length ? "true" : undefined}
+          >
+            <div
+              class="testimonials_card-stars"
+              role="img"
+              aria-label="5 out of 5 stars"
+            >
+              {[0, 1, 2, 3, 4].map(() => (
+                <svg
+                  class="testimonials_star"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                >
+                  <path d={starPath} />
+                </svg>
+              ))}
+            </div>
+            <p class="testimonials_card-quote">{review.quote}</p>
+            <div class="testimonials_card-author-row">
+              <span class="testimonials_card-name">{review.name}</span>
+              <span aria-hidden="true">·</span>
+              {review.flag === "ke" && (
+                <svg
+                  class="testimonials_flag"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <rect width="24" height="24" fill="#000000" />
+                  <rect y="8" width="24" height="1" fill="#ffffff" />
+                  <rect y="9" width="24" height="6" fill="#bb0000" />
+                  <rect y="15" width="24" height="1" fill="#ffffff" />
+                  <rect y="16" width="24" height="8" fill="#006600" />
+                  <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="2.7"
+                    ry="5.4"
+                    fill="#bb0000"
+                    stroke="#ffffff"
+                    stroke-width="1"
+                  />
+                  <ellipse cx="12" cy="12" rx="1.1" ry="3" fill="#000000" />
+                </svg>
+              )}
+              {review.flag === "uk" && (
+                <svg
+                  class="testimonials_flag"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <rect width="24" height="24" fill="#012169" />
+                  <path
+                    d="M0 0l24 24M24 0L0 24"
+                    stroke="#ffffff"
+                    stroke-width="4"
+                  />
+                  <path
+                    d="M0 0l24 24M24 0L0 24"
+                    stroke="#c8102e"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M12 0v24M0 12h24"
+                    stroke="#ffffff"
+                    stroke-width="6"
+                  />
+                  <path
+                    d="M12 0v24M0 12h24"
+                    stroke="#c8102e"
+                    stroke-width="3"
+                  />
+                </svg>
+              )}
+              {review.flag === "us" && (
+                <svg
+                  class="testimonials_flag"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <rect width="24" height="24" fill="#ffffff" />
+                  <rect y="0" width="24" height="2" fill="#dc2626" />
+                  <rect y="4" width="24" height="2" fill="#dc2626" />
+                  <rect y="8" width="24" height="2" fill="#dc2626" />
+                  <rect y="12" width="24" height="2" fill="#dc2626" />
+                  <rect y="16" width="24" height="2" fill="#dc2626" />
+                  <rect y="20" width="24" height="2" fill="#dc2626" />
+                  <rect width="11" height="12" fill="#1e3a8a" />
+                </svg>
+              )}
+              <span>{review.location}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .testimonials_wrap {
+      --_card-width: 18.125rem;
+      --_marquee-gap: 3.5rem;
+      --_marquee-duration: 54s;
+      --_quote-leading: 1.6;
+      --_meta-size: 0.75rem;
+      --_meta-leading: 1.4;
+      --_score-size: 2.75rem;
+      --_wreath-width: 2.5rem;
+      --_wreath-height: 5rem;
+      --_star-size: 1rem;
+      --_star-gap: 0.125rem;
+      --_card-star-gap: 0.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+      width: 100%;
+
+      @media (width >= 30rem) {
+        --_card-width: 20rem;
+      }
+    }
+
+    .testimonials_header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-7);
+      width: 100%;
+      text-align: center;
+
+      @media (width >= 48rem) {
+        flex-direction: row;
+        text-align: start;
+      }
+    }
+
+    .testimonials_intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+
+      @media (width >= 48rem) {
+        align-items: flex-start;
+      }
+    }
+
+    .testimonials_rating {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      gap: var(--space-2);
+    }
+
+    .testimonials_rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+    }
+
+    .testimonials_wreath {
+      flex: none;
+      width: var(--_wreath-width);
+      height: var(--_wreath-height);
+      color: var(--rating-gold);
+    }
+
+    .testimonials_wreath-mirrored {
+      transform: scaleX(-1);
+    }
+
+    .testimonials_rating-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .testimonials_score {
+      margin-bottom: var(--space-1);
+      font-size: var(--_score-size);
+      font-weight: var(--primary-medium);
+      line-height: var(--line-height-small);
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .testimonials_rating-stars {
+      display: flex;
+      align-items: center;
+      gap: var(--_star-gap);
+      margin-bottom: var(--space-1);
+    }
+
+    .testimonials_star {
+      flex: none;
+      width: var(--_star-size);
+      height: var(--_star-size);
+      color: var(--rating-gold);
+    }
+
+    .testimonials_count {
+      font-size: var(--_meta-size);
+      font-weight: var(--primary-medium);
+      line-height: var(--_meta-leading);
+      color: var(--text-2);
+    }
+
+    .testimonials_sources {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: var(--_meta-size);
+      font-weight: var(--primary-medium);
+      line-height: var(--_meta-leading);
+      color: var(--text-2);
+    }
+
+    .testimonials_source {
+      color: var(--text-2);
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 0.1875rem;
+      transition:
+        color var(--hover-duration) var(--hover-ease),
+        text-decoration-color var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--text);
+          text-decoration-color: var(--text);
+        }
+      }
+    }
+
+    .testimonials_marquee {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        color-mix(in srgb, black 25%, transparent) 6%,
+        black 18%,
+        black 82%,
+        color-mix(in srgb, black 25%, transparent) 94%,
+        transparent 100%
+      );
+    }
+
+    .testimonials_track {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--_marquee-gap);
+      width: max-content;
+      padding-right: var(--_marquee-gap);
+      animation: testimonials-marquee var(--_marquee-duration) linear infinite;
+
+      @media (hover: hover) {
+        &:hover {
+          animation-play-state: paused;
+        }
+      }
+    }
+
+    .testimonials_card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      width: var(--_card-width);
+      text-align: center;
+    }
+
+    .testimonials_card-stars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--_card-star-gap);
+      margin-bottom: var(--space-3);
+      color: var(--rating-gold);
+    }
+
+    .testimonials_card-quote {
+      max-width: 17.5rem;
+      margin: 0 0 var(--space-3);
+      font-size: var(--text-small);
+      line-height: var(--_quote-leading);
+      color: var(--text-2);
+    }
+
+    .testimonials_card.featured .testimonials_card-quote {
+      color: var(--text);
+    }
+
+    .testimonials_card-author-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      font-size: var(--_meta-size);
+      line-height: var(--_meta-leading);
+      color: var(--text-2);
+    }
+
+    .testimonials_card-name {
+      font-weight: var(--primary-semibold);
+      color: var(--text);
+    }
+
+    .testimonials_flag {
+      flex: none;
+      width: 0.875rem;
+      height: 0.875rem;
+      border-radius: var(--radius-round);
+      overflow: hidden;
+    }
+
+    @keyframes testimonials-marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .testimonials_track {
+        animation: none;
+      }
+    }
+  }
+</style>
