@@ -1,0 +1,151 @@
+---
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import fielderImg from "@/assets/images/fleet/fielder.png";
+import noahImg from "@/assets/images/fleet/noah.png";
+import vanImg from "@/assets/images/fleet/van.png";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> &
+  HTMLAttributes<"section">;
+
+const {
+  render = true,
+  theme = "brand",
+  paddingTop = "medium",
+  paddingBottom = "medium",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="6"
+  class={className}
+  {...rest}
+>
+  <div class="cta-split-container">
+    <div class="cta-split-content">
+      <Eyebrow class="heading-accent text-transform-uppercase">
+        <strong>Get Started</strong>
+      </Eyebrow>
+      <Heading tag="h2" variant="h3" class="heading-accent">
+        Ready for your next <br />
+        <strong>safari or ride?</strong>
+      </Heading>
+      <Paragraph maxWidth={32}>
+        Book a private, door-to-door vehicle or tour package with Lennycab Services today.
+      </Paragraph>
+      <Button variant="main" emphasis="primary" href="/contact">
+        Book Your Ride Now
+      </Button>
+    </div>
+    <div class="cta-split-fleet">
+      <div class="fleet-vehicle fleet-van">
+        <Img
+          src={vanImg}
+          alt="Nissan Van"
+          width={600}
+          height={Math.round((600 * vanImg.height) / vanImg.width)}
+          transparent
+        />
+      </div>
+      <div class="fleet-vehicle fleet-noah">
+        <Img
+          src={noahImg}
+          alt="Toyota Noah"
+          width={550}
+          height={Math.round((550 * noahImg.height) / noahImg.width)}
+          transparent
+        />
+      </div>
+      <div class="fleet-vehicle fleet-fielder">
+        <Img
+          src={fielderImg}
+          alt="Toyota Fielder"
+          width={480}
+          height={Math.round((480 * fielderImg.height) / fielderImg.width)}
+          transparent
+        />
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .cta-split-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: var(--space-6);
+      width: 100%;
+
+      @media (width >= 64rem) {
+        grid-template-columns: 1.1fr 1.4fr;
+      }
+    }
+
+    .cta-split-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+      max-width: 36rem;
+    }
+
+    .cta-split-fleet {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 24rem;
+      overflow: visible !important;
+    }
+
+    .fleet-vehicle {
+      position: absolute;
+      will-change: transform;
+
+      & img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.25));
+      }
+    }
+
+    .fleet-van {
+      right: 0%;
+      top: 5%;
+      width: 58%;
+      z-index: 1;
+    }
+
+    .fleet-noah {
+      right: 22%;
+      top: 25%;
+      width: 52%;
+      z-index: 2;
+    }
+
+    .fleet-fielder {
+      left: 0%;
+      bottom: 0%;
+      width: 46%;
+      z-index: 3;
+    }
+  }
+</style>

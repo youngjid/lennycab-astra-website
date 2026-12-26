@@ -1,0 +1,132 @@
+---
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import TourCard from "@/components/content/TourCard.astro";
+
+import maasaiMaraImg from "@/assets/images/tours/maasai-mara.avif";
+import amboseliImg from "@/assets/images/tours/amboseli.avif";
+import naivashaImg from "@/assets/images/tours/naivasha.avif";
+import nairobiImg from "@/assets/images/tours/nairobi.avif";
+
+const tours = [
+  {
+    badge: "Featured • 3 Days",
+    heading: "3 Days Maasai Mara Safari",
+    text: "Witness the Big Five and sweeping savannahs with private Lennycab transfer, game drives, and curated lodge stays.",
+    price: "From KES 42,000",
+    href: "#tour-maasai-mara",
+    image: maasaiMaraImg,
+  },
+  {
+    badge: "2 Days",
+    heading: "Amboseli Elephant Retreat",
+    text: "Iconic views of Mt. Kilimanjaro paired with giant elephant herds, scenic drives, and comfortable overnight lodging.",
+    price: "From KES 28,500",
+    href: "#tour-amboseli",
+    image: amboseliImg,
+  },
+  {
+    badge: "1 Day Trip",
+    heading: "Lake Naivasha & Hell’s Gate",
+    text: "Cycle through dramatic gorges, take a boat ride past hippos, and enjoy lakeside lunch before returning home.",
+    price: "From KES 9,500",
+    href: "#tour-naivasha",
+    image: naivashaImg,
+  },
+  {
+    badge: "Full Day",
+    heading: "Nairobi City & Wildlife",
+    text: "Nairobi National Park morning game drive, Giraffe Centre, Sheldrick Wildlife Trust, and Karen dining stops.",
+    price: "From KES 11,000",
+    href: "#tour-nairobi",
+    image: nairobiImg,
+  },
+];
+
+type Props = {
+  render?: boolean;
+};
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <Section theme="light" paddingTop="medium" paddingBottom="large" gap="6">
+    <div class="tours-intro">
+      <Eyebrow class="heading-accent text-transform-uppercase">
+        <strong>Explore Kenya</strong>
+      </Eyebrow>
+      <ContentWrapper variant="auto-width">
+        <Heading tag="h2" variant="h3" maxWidth={26} class="heading-accent">
+          Safari & <br />
+          <strong>tour packages.</strong>
+        </Heading>
+        <div slot="column2" class="tours-column2">
+          <Paragraph maxWidth={32}>
+            Private, door-to-door safari and getaway transfers across Kenya with Lennycab Services.
+          </Paragraph>
+          <Button variant="main" emphasis="primary" href="#more-packages">
+            Explore Tour Packages
+          </Button>
+        </div>
+      </ContentWrapper>
+    </div>
+
+    <div class="tours-grid">
+      {tours.map((tour) => (
+        <div class="tours-item">
+          <TourCard
+            badge={tour.badge}
+            heading={tour.heading}
+            text={tour.text}
+            price={tour.price}
+            href={tour.href}
+            image={tour.image}
+          />
+        </div>
+      ))}
+    </div>
+  </Section>
+)}
+
+<style is:global>
+  @layer components {
+    .tours-intro {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: var(--space-3);
+    }
+
+    .tours-column2 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-4);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tours-item {
+      display: flex;
+      grid-column: span 12;
+      @media (width >= 48rem) {
+        grid-column: span 6;
+      }
+      @media (width >= 64rem) {
+        grid-column: span 3;
+      }
+    }
+  }
+</style>

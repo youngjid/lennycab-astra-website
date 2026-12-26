@@ -6,8 +6,10 @@ import TrustedLogos from "@/components/content/TrustedLogos.astro";
 import ServicesStack from "@/components/section/ServicesStack.astro";
 import HowItWorks from "@/components/section/HowItWorks.astro";
 import Fleet from "@/components/section/Fleet.astro";
+import TourPackages from "@/components/section/TourPackages.astro";
 import WhyChooseUs from "@/components/section/WhyChooseUs.astro";
 import AboutMain from "@/components/section/AboutMain.astro";
+import CtaSection from "@/components/section/CtaSection.astro";
 ---
 
 <Layout theme="dark" navOverlap navTransparent>
@@ -21,10 +23,14 @@ import AboutMain from "@/components/section/AboutMain.astro";
   <AboutMain theme="brand-light" />
   {/* Services */}
   <ServicesStack theme="light" />
-  {/* Fleet */}
-  <Fleet theme="brand" />
   {/* Why choose us */}
   <WhyChooseUs theme="light" />
+  {/* Fleet */}
+  <Fleet theme="brand" />
+  {/* Tour Packages */}
+  <TourPackages theme="light" />
   {/* How it works */}
   <HowItWorks theme="dark" />
+  {/* CTA Section */}
+  <CtaSection theme="brand" />
 </Layout>
