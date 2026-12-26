@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import HeroBooking from "@/components/section/HeroBooking.astro";
 import TrustedLogos from "@/components/content/TrustedLogos.astro";
 import ServicesStack from "@/components/section/ServicesStack.astro";
@@ -11,6 +12,39 @@ import Testimonials from "@/components/section/Testimonials.astro";
 import WhyChooseUs from "@/components/section/WhyChooseUs.astro";
 import AboutMain from "@/components/section/AboutMain.astro";
 import CtaSection from "@/components/section/CtaSection.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Accordion from "@/components/interactive/Accordion.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+
+const faqs = [
+  {
+    question: "How do I book a ride with Lennycab Services?",
+    answer:
+      "Book online, call or WhatsApp +254 705 685 311, or email info@lennycab.com. Share your pickup point, destination and travel time, and we’ll confirm your vehicle and fixed fare right away.",
+  },
+  {
+    question: "Do you offer airport transfers at JKIA and Wilson Airport?",
+    answer:
+      "Yes. We run 24/7 meet-and-greet transfers at JKIA, Wilson Airport and regional airstrips, with flight tracking and a name board so your driver is waiting when you land.",
+  },
+  {
+    question: "Are your fares fixed, and how can I pay?",
+    answer:
+      "Every trip is quoted upfront with no hidden charges. Pay by M-Pesa, card or cash, and corporate clients can settle by invoice or monthly account.",
+  },
+  {
+    question: "Can I hire a vehicle for a safari or full-day tour?",
+    answer:
+      "Our 4x4 tour vans, Toyota Noah and 14-seater Nissan vans are available for day trips and multi-day safaris across Kenya, always with an experienced driver.",
+  },
+  {
+    question: "Do you travel outside Nairobi?",
+    answer:
+      "Yes. We cover destinations across all 47 counties, including Mombasa, Kisumu, Eldoret, Nakuru and Naivasha, for one-way, round-trip and long-term hire.",
+  },
+];
 ---
 
 <Layout theme="dark" navOverlap navTransparent>
@@ -30,10 +64,29 @@ import CtaSection from "@/components/section/CtaSection.astro";
   <Fleet theme="brand" />
   {/* Tour Packages */}
   <TourPackages />
-  {/* How it works */}
-  <HowItWorks theme="dark" />
-  {/* CTA Section */}
-  <CtaSection theme="brand" />
   {/* Testimonials */}
   <Testimonials theme="light" />
+  {/* How it works */}
+  <HowItWorks theme="dark" />
+  {/* FAQ */}
+  <Section theme="dark" paddingTop="small" paddingBottom="medium">
+    <ContentWrapper variant="sticky-content">
+      <Eyebrow class="heading-accent text-transform-uppercase">
+        <strong>FAQ</strong>
+      </Eyebrow>
+      <Heading tag="h2" variant="h3" maxWidth={17} class="heading-accent">
+        Frequently asked <br />
+        <strong>questions.</strong>
+      </Heading>
+      <Accordion slot="column2" openFirst={true}>
+        {faqs.map((faq) => (
+          <AccordionItem heading={faq.question}>
+            <Paragraph>{faq.answer}</Paragraph>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </ContentWrapper>
+  </Section>
+  {/* CTA Section */}
+  <CtaSection theme="brand" />
 </Layout>
