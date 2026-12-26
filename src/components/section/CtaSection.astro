@@ -35,53 +35,95 @@ const {
   class={className}
   {...rest}
 >
-  <div class="cta-split-container">
+  <div class="cta-split-container" data-cta-reveal>
     <div class="cta-split-content">
-      <Eyebrow class="heading-accent text-transform-uppercase">
+      <Eyebrow
+        class="heading-accent text-transform-uppercase"
+        data-reveal="eyebrow"
+      >
         <strong>Get Started</strong>
       </Eyebrow>
-      <Heading tag="h2" variant="h3" class="heading-accent">
+      <Heading
+        tag="h2"
+        variant="h3"
+        class="heading-accent"
+        data-reveal="title"
+      >
         Ready for your next <br />
         <strong>safari or ride?</strong>
       </Heading>
-      <Paragraph maxWidth={32}>
+      <Paragraph maxWidth={32} data-reveal="description">
         Book a private, door-to-door vehicle or tour package with Lennycab Services today.
       </Paragraph>
-      <Button variant="main" emphasis="primary" href="/contact">
-        Book Your Ride Now
-      </Button>
+      <div class="cta-split-action" data-reveal="link">
+        <Button variant="main" emphasis="primary" href="/contact">
+          Book Your Ride Now
+        </Button>
+      </div>
     </div>
     <div class="cta-split-fleet">
-      <div class="fleet-vehicle fleet-van">
-        <Img
-          src={vanImg}
-          alt="Nissan Van"
-          width={600}
-          height={Math.round((600 * vanImg.height) / vanImg.width)}
-          transparent
-        />
-      </div>
-      <div class="fleet-vehicle fleet-noah">
-        <Img
-          src={noahImg}
-          alt="Toyota Noah"
-          width={550}
-          height={Math.round((550 * noahImg.height) / noahImg.width)}
-          transparent
-        />
-      </div>
-      <div class="fleet-vehicle fleet-fielder">
+      <div class="fleet-vehicle fleet-fielder" data-reveal="car">
         <Img
           src={fielderImg}
           alt="Toyota Fielder"
-          width={480}
-          height={Math.round((480 * fielderImg.height) / fielderImg.width)}
+          width={640}
+          height={Math.round((640 * fielderImg.height) / fielderImg.width)}
+          quality="max"
+          transparent
+        />
+      </div>
+      <div class="fleet-vehicle fleet-noah" data-reveal="suv">
+        <Img
+          src={noahImg}
+          alt="Toyota Noah"
+          width={640}
+          height={Math.round((640 * noahImg.height) / noahImg.width)}
+          quality="max"
+          transparent
+        />
+      </div>
+      <div class="fleet-vehicle fleet-van" data-reveal="van">
+        <Img
+          src={vanImg}
+          alt="Nissan Van"
+          width={640}
+          height={Math.round((640 * vanImg.height) / vanImg.width)}
+          quality="max"
           transparent
         />
       </div>
     </div>
   </div>
 </Section>
+
+<script>
+  for (const container of document.querySelectorAll<HTMLElement>(
+    "[data-cta-reveal]",
+  )) {
+    const items = container.querySelectorAll<HTMLElement>("[data-reveal]");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (reduced.matches || !("IntersectionObserver" in window)) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      continue;
+    }
+
+    container.classList.add("is-reveal-ready");
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          items.forEach((item) => item.classList.add("is-visible"));
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    observer.observe(container);
+  }
+</script>
 
 <style is:global>
   @layer components {
@@ -105,47 +147,97 @@ const {
       max-width: 36rem;
     }
 
+    /* Vehicle cluster: equal widths, heavy overlap, tightly lined up */
     .cta-split-fleet {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       width: 100%;
-      min-height: 24rem;
-      overflow: visible !important;
+      margin-top: 3.5rem;
+      overflow: visible;
     }
 
     .fleet-vehicle {
-      position: absolute;
-      will-change: transform;
+      width: 46%;
+      transition: opacity 1s linear var(--_opacity-delay, 0s);
 
       & img {
         width: 100%;
         height: auto;
         object-fit: contain;
         filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.25));
+        transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1)
+          var(--_transform-delay, 0s);
       }
     }
 
-    .fleet-van {
-      right: 0%;
-      top: 5%;
-      width: 58%;
-      z-index: 1;
+    .fleet-fielder {
+      position: relative;
+      z-index: 3;
+      --_opacity-delay: 0s;
+      --_transform-delay: 0s;
     }
 
     .fleet-noah {
-      right: 22%;
-      top: 25%;
-      width: 52%;
+      position: absolute;
+      left: 27%;
+      bottom: 10%;
       z-index: 2;
+      --_opacity-delay: 0.25s;
+      --_transform-delay: 0.12s;
     }
 
-    .fleet-fielder {
-      left: 0%;
-      bottom: 0%;
-      width: 46%;
-      z-index: 3;
+    .fleet-van {
+      position: absolute;
+      left: 54%;
+      bottom: 20%;
+      z-index: 1;
+      --_opacity-delay: 0.5s;
+      --_transform-delay: 0.25s;
+    }
+
+    /* Staggered entrance animation (from the service-types reference) */
+    [data-reveal="eyebrow"],
+    [data-reveal="title"] {
+      transition:
+        opacity 0.75s ease-out,
+        transform 0.75s ease-out;
+    }
+
+    .is-reveal-ready [data-reveal="eyebrow"]:not(.is-visible),
+    .is-reveal-ready [data-reveal="title"]:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+
+    [data-reveal="description"] {
+      transition: opacity 0.75s ease-out 0.25s;
+    }
+
+    .is-reveal-ready [data-reveal="description"]:not(.is-visible) {
+      opacity: 0;
+    }
+
+    [data-reveal="link"] {
+      transition: opacity 0.75s ease-out 0.5s;
+    }
+
+    .is-reveal-ready [data-reveal="link"]:not(.is-visible) {
+      opacity: 0;
+    }
+
+    .is-reveal-ready .fleet-vehicle:not(.is-visible) {
+      opacity: 0;
+    }
+
+    .is-reveal-ready .fleet-vehicle:not(.is-visible) img {
+      transform: translateY(-15%) translateX(-20%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal],
+      .fleet-vehicle img {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
   }
 </style>
