@@ -67,9 +67,10 @@ const { render = true, class: className, ...rest } = Astro.props;
 <style is:global>
   @layer components {
     .cta-booking_wrap {
+      --_panel-overhang: 5.0625rem;
       position: relative;
       z-index: 1;
-      padding-block: var(--section-space-small)
+      padding-block: calc(var(--section-space-small) + var(--_panel-overhang))
         calc(var(--section-space-large) + var(--space-6));
       background-color: transparent;
     }
@@ -89,7 +90,7 @@ const { render = true, class: className, ...rest } = Astro.props;
       &::before {
         content: "";
         position: absolute;
-        inset: -5.0625rem 0;
+        inset: calc(var(--_panel-overhang) * -1) 0;
         background-color: var(--brand-100);
         border-radius: var(--radius-main);
       }

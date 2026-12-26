@@ -15,8 +15,8 @@ type Props = Pick<
 const {
   render = true,
   theme = "light",
-  paddingTop = "small",
-  paddingBottom = "medium",
+  paddingTop = "large",
+  paddingBottom = "large",
   class: className,
   ...rest
 } = Astro.props;
@@ -327,7 +327,7 @@ const marqueeReviews = [...reviews, ...reviews];
       --_card-star-gap: 0.25rem;
       display: flex;
       flex-direction: column;
-      gap: var(--space-8);
+      gap: var(--section-space-medium);
       width: 100%;
 
       @media (width >= 30rem) {
